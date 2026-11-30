@@ -270,14 +270,20 @@ def stream_words(text: str):
 
 
 def show_sources(searches: list[dict]) -> None:
-    """The searches the agent made in one turn, to compare against its answer."""
+    """The searches the agent made in one turn, to compare against its answer.
+
+    Each chunk is a popover button that shows its text (expanders can't be nested).
+    """
     if not searches:
         return
     with st.expander(f"📚 Fuentes · {len(searches)} búsqueda{'s' if len(searches) != 1 else ''}"):
         for s in searches:
             st.markdown(f"🔎 *{s['query']}*")
             for res in s["results"]:
-                st.markdown(f"- **{res['document']}** · chunk {res['chunk']} · `{res['score']:.3f}`")
+                label = f"📄 {res['document']} · chunk {res['chunk']} · {res['score']:.3f}"
+                with st.popover(label, use_container_width=True):
+                    st.caption(f"{res['document']} · chunk {res['chunk']} · score {res['score']:.3f}")
+                    st.markdown(res["text"])
 
 
 with tab_chat:
