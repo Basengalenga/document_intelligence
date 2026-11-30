@@ -222,6 +222,9 @@ class _Chunker:
         return merged
 
 
+# Named "128" after SimCSE's window, but the chunk limit is 126 content tokens.
+# The "128" name is kept (API value, table chunks_128) so nothing breaks; the
+# interface labels this set as "126 tokens".
 def chunking_128_tokens(markdown: str) -> list[dict]:
     """Chunks for the 128-token benchmark: our model, gte-large and E5 (English).
 

@@ -204,10 +204,16 @@ with tab_results:
 
 # ---------------------------------------------------------------- Buscar
 MODELOS = {"simcse": "SimCSE (ours)", "gte": "gte-large", "e5": "multilingual-e5-base"}
+# Chunk sets, labeled by their real token limit. The "128" set holds chunks of at
+# most 126 content tokens: SimCSE's window is 128, minus [CLS]/[SEP] (see
+# app/chunking.py). The value stays "128" everywhere else (API parameter, table
+# chunks_128, function names) so nothing breaks; only the label says 126.
+# The "508" set is already named by its content limit (512 - 2 special - 2 prefix).
+CHUNKINGS = {"128": "126 tokens", "508": "508 tokens"}
 
 with tab_search:
     # Outside the form so the model list updates when chunking changes.
-    chunking = st.radio("Chunking", ["128", "508"], horizontal=True, key="search_chunking")
+    chunking = st.radio("Chunking", ["128", "508"], format_func=CHUNKINGS.get, horizontal=True, key="search_chunking")
     opciones = ["simcse", "gte", "e5"] if chunking == "128" else ["gte", "e5"]
 
     with st.form("search_form"):
@@ -300,7 +306,7 @@ with tab_chat:
         st.session_state["chat"] = []
 
     col1, col2 = st.columns(2)
-    chat_chunking = col1.selectbox("Chunking (tokens)", ["128", "508"], key="chat_chunking")
+    chat_chunking = col1.selectbox("Chunking", ["128", "508"], format_func=CHUNKINGS.get, key="chat_chunking")
     chat_opciones = ["simcse", "gte", "e5"] if chat_chunking == "128" else ["gte", "e5"]
     chat_modelo = col2.selectbox("Embedding model", chat_opciones, format_func=MODELOS.get, key="chat_modelo")
 

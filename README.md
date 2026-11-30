@@ -50,7 +50,9 @@ In the interface:
 - **Subir:** upload PDF, PNG, JPG or TXT files.
 - **Estado:** every document with its status; activate, deactivate or delete.
 - **Resultados:** the extracted Markdown of each document.
-- **Buscar:** semantic search; choose chunking (128 or 508 tokens) and model.
+- **Buscar:** semantic search; choose chunking (126 or 508 tokens) and model. The
+  126-token set is called `128` in the code and API (SimCSE's 128-token window
+  minus `[CLS]`/`[SEP]`); only the label says 126.
 - **Chatbot:** ask questions; the agent searches and cites `[document, chunk N]`.
 
 The chatbot also runs in a terminal (with the stack up):
