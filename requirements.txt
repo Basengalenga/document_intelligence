@@ -8,3 +8,5 @@ psycopg2-binary>=2.9.9
 sqlalchemy>=2.0.0
 
 opendataloader-pdf[hybrid]
+pysbd==0.3.4
+transformers==5.24.1
