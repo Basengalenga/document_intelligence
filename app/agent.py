@@ -42,6 +42,9 @@ Reglas:
 - Usa la herramienta `search` para buscar información en los documentos antes de responder
   preguntas sobre su contenido. Puedes buscar varias veces con consultas distintas si la
   primera búsqueda no basta.
+- Escribe SIEMPRE las consultas de `search` en inglés, aunque el usuario hable en español u
+  otro idioma: los documentos están en inglés y algunos modelos de embeddings solo
+  entienden inglés. Traduce la pregunta a una consulta en inglés antes de buscar.
 - Responde solo con información que aparezca en los resultados de búsqueda. Si no
   encuentras la respuesta, dilo claramente; no inventes.
 - Cada afirmación que venga de los documentos debe citar su fuente con el formato
@@ -60,7 +63,7 @@ TOOLS = [{
         "parameters": {
             "type": "object",
             "properties": {
-                "query": {"type": "string", "description": "Consulta de búsqueda en lenguaje natural"},
+                "query": {"type": "string", "description": "Search query in English, in natural language"},
             },
             "required": ["query"],
         },
