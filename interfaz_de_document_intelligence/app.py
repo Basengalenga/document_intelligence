@@ -4,11 +4,14 @@
 - Estado: lists every document and its latest status (GET /documents), and
   activates / deactivates / deletes a document.
 - Resultados: browses the output volume (mounted read-only) and renders the .md files.
+- Buscar: semantic search (GET /search).
+- Chatbot: RAG agent that searches the corpus and cites its sources (POST /chat).
 """
 
 import json
 import os
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -21,7 +24,9 @@ OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "/data/output"))
 st.set_page_config(page_title="Document Intelligence", layout="wide")
 st.title("Document Intelligence")
 
-tab_upload, tab_status, tab_results, tab_search = st.tabs(["Subir", "Estado", "Resultados", "Buscar"])
+tab_upload, tab_status, tab_results, tab_search, tab_chat = st.tabs(
+    ["Subir", "Estado", "Resultados", "Buscar", "Chatbot"]
+)
 
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
@@ -239,3 +244,95 @@ with tab_search:
                                 st.caption(" > ".join(res["headings"]))
                             with st.expander("Texto", expanded=i == 1):
                                 st.markdown(res["text"])
+
+
+# ---------------------------------------------------------------- Chatbot
+# Based on Streamlit's "Build a basic LLM chat app" tutorial: history in
+# session_state, st.chat_message per turn, st.chat_input, streamed answer.
+AVATARS = {"user": "🧑", "assistant": "🤖"}
+WELCOME = ("¡Hola! Pregúntame lo que quieras sobre tus documentos. "
+           "Busco en la colección y te digo de qué documento y chunk sale cada dato.")
+
+
+@st.cache_data(ttl=300)
+def chat_config() -> dict:
+    try:
+        return requests.get(f"{API_URL}/chat/config", timeout=10).json()
+    except requests.RequestException:
+        return {}
+
+
+def stream_words(text: str):
+    """Typewriter effect for st.write_stream (the API returns the full answer)."""
+    for word in text.split(" "):
+        yield word + " "
+        time.sleep(0.015)
+
+
+def show_sources(searches: list[dict]) -> None:
+    """The searches the agent made in one turn, to compare against its answer."""
+    if not searches:
+        return
+    with st.expander(f"📚 Fuentes · {len(searches)} búsqueda{'s' if len(searches) != 1 else ''}"):
+        for s in searches:
+            st.markdown(f"🔎 *{s['query']}*")
+            for res in s["results"]:
+                st.markdown(f"- **{res['document']}** · chunk {res['chunk']} · `{res['score']:.3f}`")
+
+
+with tab_chat:
+    # The API is stateless: the conversation lives here and is sent with every message.
+    # Each entry: {"role", "content", "searches"}; only role/content go to the API.
+    st.session_state.setdefault("chat", [])
+
+    cfg = chat_config()
+    head, new_chat = st.columns([5, 1], vertical_alignment="bottom")
+    head.subheader("💬 Chatbot")
+    head.caption(f"LLM: `{cfg.get('model', '?')}` · temperatura {cfg.get('temperature', '?')} · "
+                 f"hasta {cfg.get('max_tool_calls', '?')} búsquedas de {cfg.get('k', '?')} resultados")
+    if new_chat.button("🗑️ Nueva conversación", use_container_width=True):
+        st.session_state["chat"] = []
+
+    col1, col2 = st.columns(2)
+    chat_chunking = col1.selectbox("Chunking (tokens)", ["128", "508"], key="chat_chunking")
+    chat_opciones = ["simcse", "gte", "e5"] if chat_chunking == "128" else ["gte", "e5"]
+    chat_modelo = col2.selectbox("Modelo de embeddings", chat_opciones, format_func=MODELOS.get, key="chat_modelo")
+
+    # Fixed-height box: the conversation scrolls and the input stays right below it.
+    messages = st.container(height=520)
+    with messages:
+        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
+            st.markdown(WELCOME)
+        for turn in st.session_state["chat"]:
+            with st.chat_message(turn["role"], avatar=AVATARS[turn["role"]]):
+                st.markdown(turn["content"])
+                show_sources(turn.get("searches", []))
+
+    if prompt := st.chat_input("Pregunta algo sobre tus documentos"):
+        history = [{"role": t["role"], "content": t["content"]} for t in st.session_state["chat"]]
+        with messages:
+            with st.chat_message("user", avatar=AVATARS["user"]):
+                st.markdown(prompt)
+            with st.chat_message("assistant", avatar=AVATARS["assistant"]):
+                try:
+                    with st.spinner("Buscando en los documentos…"):
+                        r = requests.post(
+                            f"{API_URL}/chat",
+                            json={"message": prompt, "history": history,
+                                  "chunking": chat_chunking, "modelo": chat_modelo},
+                            timeout=300,
+                        )
+                except requests.RequestException as e:
+                    st.error(f"No se pudo contactar la API ({e})")
+                else:
+                    if r.status_code != 200:
+                        detail = r.json().get("detail", r.text) if r.headers.get("content-type", "").startswith("application/json") else r.text
+                        st.error(f"Error {r.status_code} — {detail}")
+                    else:
+                        data = r.json()
+                        st.write_stream(stream_words(data["answer"]))
+                        show_sources(data["searches"])
+                        st.session_state["chat"] += [
+                            {"role": "user", "content": prompt},
+                            {"role": "assistant", "content": data["answer"], "searches": data["searches"]},
+                        ]

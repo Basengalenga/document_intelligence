@@ -1,13 +1,17 @@
-fastapi>=0.115,<1.0
-uvicorn[standard]>=0.30,<1.0
-celery[redis]>=5.4,<6.0
-flower>=2.0,<3.0
-python-multipart>=0.0.16,<1.0
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+celery[redis]==5.7.0
+flower==2.2.0
+python-multipart==0.0.34
 
-psycopg2-binary>=2.9.9
-sqlalchemy>=2.0.0
+psycopg2-binary==2.9.13
+sqlalchemy==2.1.9
 
-opendataloader-pdf[hybrid]
+# Agent (Part 7): OpenRouter through its OpenAI-compatible API; httpx calls GET /search.
+openai==3.60.0
+httpx==0.29.0
+
+opendataloader-pdf[hybrid]==2.5.24
 pysbd==0.3.4
 transformers==5.24.1
 sentence-transformers==6.3.0

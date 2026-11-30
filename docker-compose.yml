@@ -18,6 +18,10 @@ services:
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports:
       - "8000:8000"
+    # OPENROUTER_API_KEY for the chatbot (/chat). Never committed.
+    env_file:
+      - path: .env
+        required: false
     environment:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: db+postgresql+psycopg2://admin:admin123@postgres:5432/celery

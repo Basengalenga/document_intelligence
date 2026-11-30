@@ -7,6 +7,10 @@ from uuid import uuid4
 from app.tasks import celery_app, process_document
 from app.db import init_db, log_event, last_event, stuck_jobs, all_documents, set_active, delete_document
 from app.consultas import COMBINACIONES, consultar
+from app import agent
+
+import openai
+from typing import Literal
 
 from pathlib import Path
 import shutil
@@ -175,6 +179,42 @@ def search(
         valid = ", ".join(f"{c}+{m}" for c, m in COMBINACIONES)
         raise HTTPException(status_code=422, detail=f"Invalid combination {chunking}+{modelo}. Valid: {valid}")
     return consultar(q, chunking, modelo, k, solo_activos)
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, description="User's new message")
+    history: list[ChatTurn] = Field(default_factory=list, description="Previous turns, oldest first")
+    chunking: str = Field("128", description="Chunk set: 128 or 508")
+    modelo: str = Field("gte", description="simcse, gte or e5 (simcse only with 128)")
+
+
+@app.get("/chat/config")
+def chat_config() -> dict:
+    """The agent's fixed settings (model, temperature, limits, system prompt)."""
+    return {"model": agent.MODEL, "temperature": agent.TEMPERATURE, "max_tool_calls": agent.MAX_TOOL_CALLS,
+            "k": agent.K, "system_prompt": agent.SYSTEM_PROMPT}
+
+
+@app.post("/chat")
+def chat(req: ChatRequest) -> dict:
+    """One chatbot turn. Stateless: the client keeps the history and sends it back each time.
+
+    Returns {"answer", "history" (with this turn appended), "searches": [{"query", "results"}]}.
+    """
+    if (req.chunking, req.modelo) not in COMBINACIONES:
+        valid = ", ".join(f"{c}+{m}" for c, m in COMBINACIONES)
+        raise HTTPException(status_code=422, detail=f"Invalid combination {req.chunking}+{req.modelo}. Valid: {valid}")
+    try:
+        return agent.chat(req.message, [t.model_dump() for t in req.history], req.chunking, req.modelo)
+    except RuntimeError as e:  # missing API key
+        raise HTTPException(status_code=503, detail=str(e))
+    except openai.OpenAIError as e:
+        raise HTTPException(status_code=502, detail=f"LLM error: {e}")
+
 
 @app.get("/results/{file_id}", response_model=Result)
 def get_result(file_id: str):

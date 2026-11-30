@@ -10,3 +10,4 @@ venv/
 *.md
 Dockerfile
 docker-compose.yml
+.env
