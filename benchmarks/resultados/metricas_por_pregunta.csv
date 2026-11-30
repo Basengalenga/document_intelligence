@@ -1,0 +1,169 @@
+chunking,modelo,configuracion,pregunta_id,documento,tipo,n_relevantes,relevantes_en_top5,recall@5,r_cap@5,hit@5
+126,simcse,correcta,1,attention,corta,3,0,0.0,0.0,0
+126,simcse,correcta,2,attention,larga,4,1,0.25,0.25,1
+126,simcse,correcta,3,attention,larga,2,2,1.0,1.0,1
+126,simcse,correcta,4,attention,corta,2,0,0.0,0.0,0
+126,simcse,correcta,5,attention,larga,1,1,1.0,1.0,1
+126,simcse,correcta,6,attention,corta,2,1,0.5,0.5,1
+126,simcse,correcta,7,attention,larga,3,2,0.6667,0.6667,1
+126,simcse,correcta,8,attention,corta,1,1,1.0,1.0,1
+126,simcse,correcta,9,attention,larga,1,1,1.0,1.0,1
+126,simcse,correcta,10,attention,larga,4,0,0.0,0.0,0
+126,simcse,correcta,11,attention,larga,3,1,0.3333,0.3333,1
+126,simcse,correcta,12,attention,larga,1,0,0.0,0.0,0
+126,simcse,correcta,13,chayote,larga,2,1,0.5,0.5,1
+126,simcse,correcta,14,chayote,corta,3,0,0.0,0.0,0
+126,simcse,correcta,15,chayote,larga,5,1,0.2,0.2,1
+126,simcse,correcta,16,chayote,larga,4,2,0.5,0.5,1
+126,simcse,correcta,17,chayote,corta,1,1,1.0,1.0,1
+126,simcse,correcta,18,chayote,larga,4,4,1.0,1.0,1
+126,simcse,correcta,19,chayote,larga,3,0,0.0,0.0,0
+126,simcse,correcta,20,chayote,corta,5,1,0.2,0.2,1
+126,simcse,correcta,21,chayote,corta,2,0,0.0,0.0,0
+126,simcse,correcta,22,chayote,larga,3,1,0.3333,0.3333,1
+126,simcse,correcta,23,chayote,corta,2,1,0.5,0.5,1
+126,simcse,correcta,24,chayote,larga,4,0,0.0,0.0,0
+126,gte,correcta,1,attention,corta,3,3,1.0,1.0,1
+126,gte,correcta,2,attention,larga,4,2,0.5,0.5,1
+126,gte,correcta,3,attention,larga,2,2,1.0,1.0,1
+126,gte,correcta,4,attention,corta,2,2,1.0,1.0,1
+126,gte,correcta,5,attention,larga,1,1,1.0,1.0,1
+126,gte,correcta,6,attention,corta,2,2,1.0,1.0,1
+126,gte,correcta,7,attention,larga,3,3,1.0,1.0,1
+126,gte,correcta,8,attention,corta,1,1,1.0,1.0,1
+126,gte,correcta,9,attention,larga,1,1,1.0,1.0,1
+126,gte,correcta,10,attention,larga,4,3,0.75,0.75,1
+126,gte,correcta,11,attention,larga,3,3,1.0,1.0,1
+126,gte,correcta,12,attention,larga,1,0,0.0,0.0,0
+126,gte,correcta,13,chayote,larga,2,0,0.0,0.0,0
+126,gte,correcta,14,chayote,corta,3,2,0.6667,0.6667,1
+126,gte,correcta,15,chayote,larga,5,4,0.8,0.8,1
+126,gte,correcta,16,chayote,larga,4,4,1.0,1.0,1
+126,gte,correcta,17,chayote,corta,1,1,1.0,1.0,1
+126,gte,correcta,18,chayote,larga,4,4,1.0,1.0,1
+126,gte,correcta,19,chayote,larga,3,3,1.0,1.0,1
+126,gte,correcta,20,chayote,corta,5,3,0.6,0.6,1
+126,gte,correcta,21,chayote,corta,2,2,1.0,1.0,1
+126,gte,correcta,22,chayote,larga,3,3,1.0,1.0,1
+126,gte,correcta,23,chayote,corta,2,1,0.5,0.5,1
+126,gte,correcta,24,chayote,larga,4,3,0.75,0.75,1
+126,e5,correcta (query: / passage:),1,attention,corta,3,3,1.0,1.0,1
+126,e5,correcta (query: / passage:),2,attention,larga,4,3,0.75,0.75,1
+126,e5,correcta (query: / passage:),3,attention,larga,2,2,1.0,1.0,1
+126,e5,correcta (query: / passage:),4,attention,corta,2,2,1.0,1.0,1
+126,e5,correcta (query: / passage:),5,attention,larga,1,1,1.0,1.0,1
+126,e5,correcta (query: / passage:),6,attention,corta,2,2,1.0,1.0,1
+126,e5,correcta (query: / passage:),7,attention,larga,3,2,0.6667,0.6667,1
+126,e5,correcta (query: / passage:),8,attention,corta,1,1,1.0,1.0,1
+126,e5,correcta (query: / passage:),9,attention,larga,1,1,1.0,1.0,1
+126,e5,correcta (query: / passage:),10,attention,larga,4,3,0.75,0.75,1
+126,e5,correcta (query: / passage:),11,attention,larga,3,3,1.0,1.0,1
+126,e5,correcta (query: / passage:),12,attention,larga,1,1,1.0,1.0,1
+126,e5,correcta (query: / passage:),13,chayote,larga,2,1,0.5,0.5,1
+126,e5,correcta (query: / passage:),14,chayote,corta,3,3,1.0,1.0,1
+126,e5,correcta (query: / passage:),15,chayote,larga,5,4,0.8,0.8,1
+126,e5,correcta (query: / passage:),16,chayote,larga,4,3,0.75,0.75,1
+126,e5,correcta (query: / passage:),17,chayote,corta,1,1,1.0,1.0,1
+126,e5,correcta (query: / passage:),18,chayote,larga,4,4,1.0,1.0,1
+126,e5,correcta (query: / passage:),19,chayote,larga,3,2,0.6667,0.6667,1
+126,e5,correcta (query: / passage:),20,chayote,corta,5,4,0.8,0.8,1
+126,e5,correcta (query: / passage:),21,chayote,corta,2,2,1.0,1.0,1
+126,e5,correcta (query: / passage:),22,chayote,larga,3,3,1.0,1.0,1
+126,e5,correcta (query: / passage:),23,chayote,corta,2,2,1.0,1.0,1
+126,e5,correcta (query: / passage:),24,chayote,larga,4,4,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),1,attention,corta,3,3,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),2,attention,larga,4,3,0.75,0.75,1
+126,e5,incorrecta (sin prefijos),3,attention,larga,2,2,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),4,attention,corta,2,2,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),5,attention,larga,1,1,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),6,attention,corta,2,2,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),7,attention,larga,3,2,0.6667,0.6667,1
+126,e5,incorrecta (sin prefijos),8,attention,corta,1,1,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),9,attention,larga,1,1,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),10,attention,larga,4,3,0.75,0.75,1
+126,e5,incorrecta (sin prefijos),11,attention,larga,3,3,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),12,attention,larga,1,1,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),13,chayote,larga,2,1,0.5,0.5,1
+126,e5,incorrecta (sin prefijos),14,chayote,corta,3,3,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),15,chayote,larga,5,3,0.6,0.6,1
+126,e5,incorrecta (sin prefijos),16,chayote,larga,4,3,0.75,0.75,1
+126,e5,incorrecta (sin prefijos),17,chayote,corta,1,1,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),18,chayote,larga,4,4,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),19,chayote,larga,3,2,0.6667,0.6667,1
+126,e5,incorrecta (sin prefijos),20,chayote,corta,5,4,0.8,0.8,1
+126,e5,incorrecta (sin prefijos),21,chayote,corta,2,2,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),22,chayote,larga,3,3,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),23,chayote,corta,2,2,1.0,1.0,1
+126,e5,incorrecta (sin prefijos),24,chayote,larga,4,2,0.5,0.5,1
+508,gte,correcta,1,attention,corta,2,2,1.0,1.0,1
+508,gte,correcta,2,attention,larga,5,3,0.6,0.6,1
+508,gte,correcta,3,attention,larga,1,1,1.0,1.0,1
+508,gte,correcta,4,attention,corta,2,2,1.0,1.0,1
+508,gte,correcta,5,attention,larga,2,2,1.0,1.0,1
+508,gte,correcta,6,attention,corta,3,3,1.0,1.0,1
+508,gte,correcta,7,attention,larga,3,2,0.6667,0.6667,1
+508,gte,correcta,8,attention,corta,1,1,1.0,1.0,1
+508,gte,correcta,9,attention,larga,1,1,1.0,1.0,1
+508,gte,correcta,10,attention,larga,2,1,0.5,0.5,1
+508,gte,correcta,11,attention,larga,2,2,1.0,1.0,1
+508,gte,correcta,12,attention,larga,3,1,0.3333,0.3333,1
+508,gte,correcta,13,chayote,larga,1,0,0.0,0.0,0
+508,gte,correcta,14,chayote,corta,3,2,0.6667,0.6667,1
+508,gte,correcta,15,chayote,larga,3,3,1.0,1.0,1
+508,gte,correcta,16,chayote,larga,2,2,1.0,1.0,1
+508,gte,correcta,17,chayote,corta,1,1,1.0,1.0,1
+508,gte,correcta,18,chayote,larga,3,3,1.0,1.0,1
+508,gte,correcta,19,chayote,larga,3,2,0.6667,0.6667,1
+508,gte,correcta,20,chayote,corta,2,2,1.0,1.0,1
+508,gte,correcta,21,chayote,corta,1,1,1.0,1.0,1
+508,gte,correcta,22,chayote,larga,2,2,1.0,1.0,1
+508,gte,correcta,23,chayote,corta,2,2,1.0,1.0,1
+508,gte,correcta,24,chayote,larga,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),1,attention,corta,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),2,attention,larga,5,5,1.0,1.0,1
+508,e5,correcta (query: / passage:),3,attention,larga,1,1,1.0,1.0,1
+508,e5,correcta (query: / passage:),4,attention,corta,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),5,attention,larga,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),6,attention,corta,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),7,attention,larga,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),8,attention,corta,1,1,1.0,1.0,1
+508,e5,correcta (query: / passage:),9,attention,larga,1,1,1.0,1.0,1
+508,e5,correcta (query: / passage:),10,attention,larga,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),11,attention,larga,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),12,attention,larga,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),13,chayote,larga,1,1,1.0,1.0,1
+508,e5,correcta (query: / passage:),14,chayote,corta,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),15,chayote,larga,3,2,0.6667,0.6667,1
+508,e5,correcta (query: / passage:),16,chayote,larga,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),17,chayote,corta,1,1,1.0,1.0,1
+508,e5,correcta (query: / passage:),18,chayote,larga,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),19,chayote,larga,3,3,1.0,1.0,1
+508,e5,correcta (query: / passage:),20,chayote,corta,2,1,0.5,0.5,1
+508,e5,correcta (query: / passage:),21,chayote,corta,1,1,1.0,1.0,1
+508,e5,correcta (query: / passage:),22,chayote,larga,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),23,chayote,corta,2,2,1.0,1.0,1
+508,e5,correcta (query: / passage:),24,chayote,larga,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),1,attention,corta,2,1,0.5,0.5,1
+508,e5,incorrecta (sin prefijos),2,attention,larga,5,4,0.8,0.8,1
+508,e5,incorrecta (sin prefijos),3,attention,larga,1,1,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),4,attention,corta,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),5,attention,larga,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),6,attention,corta,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),7,attention,larga,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),8,attention,corta,1,1,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),9,attention,larga,1,1,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),10,attention,larga,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),11,attention,larga,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),12,attention,larga,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),13,chayote,larga,1,1,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),14,chayote,corta,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),15,chayote,larga,3,2,0.6667,0.6667,1
+508,e5,incorrecta (sin prefijos),16,chayote,larga,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),17,chayote,corta,1,1,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),18,chayote,larga,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),19,chayote,larga,3,3,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),20,chayote,corta,2,1,0.5,0.5,1
+508,e5,incorrecta (sin prefijos),21,chayote,corta,1,1,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),22,chayote,larga,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),23,chayote,corta,2,2,1.0,1.0,1
+508,e5,incorrecta (sin prefijos),24,chayote,larga,3,3,1.0,1.0,1

@@ -1,0 +1,841 @@
+chunking,modelo,configuracion,pregunta_id,rank,file_id,documento,posicion,score
+126,simcse,correcta,1,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,140,0.845288
+126,simcse,correcta,1,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,131,0.839181
+126,simcse,correcta,1,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,139,0.808047
+126,simcse,correcta,1,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,124,0.797895
+126,simcse,correcta,1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,96,0.796848
+126,simcse,correcta,2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,44,0.70418
+126,simcse,correcta,2,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,139,0.681907
+126,simcse,correcta,2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.681788
+126,simcse,correcta,2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.673713
+126,simcse,correcta,2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.63904
+126,simcse,correcta,3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.92029
+126,simcse,correcta,3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.898161
+126,simcse,correcta,3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.885607
+126,simcse,correcta,3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.861135
+126,simcse,correcta,3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.854887
+126,simcse,correcta,4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.693733
+126,simcse,correcta,4,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,122,0.692127
+126,simcse,correcta,4,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,139,0.683656
+126,simcse,correcta,4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,95,0.680784
+126,simcse,correcta,4,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,136,0.674089
+126,simcse,correcta,5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.847762
+126,simcse,correcta,5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.820963
+126,simcse,correcta,5,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.818599
+126,simcse,correcta,5,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.817299
+126,simcse,correcta,5,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.815884
+126,simcse,correcta,6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,45,0.758231
+126,simcse,correcta,6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.755862
+126,simcse,correcta,6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.733754
+126,simcse,correcta,6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,68,0.722568
+126,simcse,correcta,6,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,96,0.721107
+126,simcse,correcta,7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,47,0.832548
+126,simcse,correcta,7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.760742
+126,simcse,correcta,7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,57,0.75746
+126,simcse,correcta,7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.755623
+126,simcse,correcta,7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.740416
+126,simcse,correcta,8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.738304
+126,simcse,correcta,8,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,103,0.685167
+126,simcse,correcta,8,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.663522
+126,simcse,correcta,8,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,151,0.63542
+126,simcse,correcta,8,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.629756
+126,simcse,correcta,9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.840537
+126,simcse,correcta,9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,49,0.829114
+126,simcse,correcta,9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,48,0.827477
+126,simcse,correcta,9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,33,0.825259
+126,simcse,correcta,9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.819356
+126,simcse,correcta,10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,96,0.763245
+126,simcse,correcta,10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.759337
+126,simcse,correcta,10,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,139,0.744218
+126,simcse,correcta,10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.735852
+126,simcse,correcta,10,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,137,0.724955
+126,simcse,correcta,11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.854789
+126,simcse,correcta,11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.845288
+126,simcse,correcta,11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,33,0.830481
+126,simcse,correcta,11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.820274
+126,simcse,correcta,11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.807166
+126,simcse,correcta,12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,44,0.82785
+126,simcse,correcta,12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.777186
+126,simcse,correcta,12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.746247
+126,simcse,correcta,12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,47,0.744432
+126,simcse,correcta,12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.72936
+126,simcse,correcta,13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,204,0.791799
+126,simcse,correcta,13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,4,0.77993
+126,simcse,correcta,13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.771286
+126,simcse,correcta,13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,151,0.755449
+126,simcse,correcta,13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,203,0.755377
+126,simcse,correcta,14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,41,0.909332
+126,simcse,correcta,14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.887484
+126,simcse,correcta,14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.87877
+126,simcse,correcta,14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.877828
+126,simcse,correcta,14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,105,0.877021
+126,simcse,correcta,15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,106,0.80469
+126,simcse,correcta,15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,41,0.789104
+126,simcse,correcta,15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,105,0.78274
+126,simcse,correcta,15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,66,0.771629
+126,simcse,correcta,15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,78,0.761736
+126,simcse,correcta,16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,64,0.871049
+126,simcse,correcta,16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,42,0.852912
+126,simcse,correcta,16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.848724
+126,simcse,correcta,16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.844331
+126,simcse,correcta,16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,62,0.840954
+126,simcse,correcta,17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.717421
+126,simcse,correcta,17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.68395
+126,simcse,correcta,17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,151,0.660187
+126,simcse,correcta,17,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.656921
+126,simcse,correcta,17,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.648991
+126,simcse,correcta,18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.934841
+126,simcse,correcta,18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,33,0.902539
+126,simcse,correcta,18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,104,0.892204
+126,simcse,correcta,18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.890328
+126,simcse,correcta,18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,34,0.878351
+126,simcse,correcta,19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.786297
+126,simcse,correcta,19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,203,0.770798
+126,simcse,correcta,19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,66,0.770786
+126,simcse,correcta,19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.762022
+126,simcse,correcta,19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,106,0.760312
+126,simcse,correcta,20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,92,0.93284
+126,simcse,correcta,20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,88,0.90896
+126,simcse,correcta,20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,81,0.892989
+126,simcse,correcta,20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,90,0.890237
+126,simcse,correcta,20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,61,0.888189
+126,simcse,correcta,21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,42,0.882857
+126,simcse,correcta,21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,37,0.882553
+126,simcse,correcta,21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.881889
+126,simcse,correcta,21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,51,0.877035
+126,simcse,correcta,21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,66,0.873974
+126,simcse,correcta,22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,50,0.858681
+126,simcse,correcta,22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.851356
+126,simcse,correcta,22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,24,0.84799
+126,simcse,correcta,22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,49,0.838947
+126,simcse,correcta,22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,100,0.836892
+126,simcse,correcta,23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,108,0.891445
+126,simcse,correcta,23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.805844
+126,simcse,correcta,23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.798252
+126,simcse,correcta,23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,104,0.797534
+126,simcse,correcta,23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,102,0.79272
+126,simcse,correcta,24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.849339
+126,simcse,correcta,24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,104,0.834495
+126,simcse,correcta,24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,105,0.830753
+126,simcse,correcta,24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,65,0.823186
+126,simcse,correcta,24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.821394
+126,gte,correcta,1,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,34,0.92671
+126,gte,correcta,1,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,35,0.914679
+126,gte,correcta,1,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,66,0.860425
+126,gte,correcta,1,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.853801
+126,gte,correcta,1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.848393
+126,gte,correcta,2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.907594
+126,gte,correcta,2,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,40,0.879459
+126,gte,correcta,2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.877796
+126,gte,correcta,2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.876049
+126,gte,correcta,2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.871941
+126,gte,correcta,3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.937818
+126,gte,correcta,3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.910082
+126,gte,correcta,3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.897757
+126,gte,correcta,3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.866288
+126,gte,correcta,3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.865456
+126,gte,correcta,4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.88468
+126,gte,correcta,4,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.88381
+126,gte,correcta,4,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.882464
+126,gte,correcta,4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.875241
+126,gte,correcta,4,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.875201
+126,gte,correcta,5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,22,0.859072
+126,gte,correcta,5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.850639
+126,gte,correcta,5,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.831935
+126,gte,correcta,5,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,25,0.831753
+126,gte,correcta,5,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,59,0.827408
+126,gte,correcta,6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.888192
+126,gte,correcta,6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.863807
+126,gte,correcta,6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.843889
+126,gte,correcta,6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,45,0.840025
+126,gte,correcta,6,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,68,0.839871
+126,gte,correcta,7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,47,0.923425
+126,gte,correcta,7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,57,0.860764
+126,gte,correcta,7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.85845
+126,gte,correcta,7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,56,0.857799
+126,gte,correcta,7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,10,0.857153
+126,gte,correcta,8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.915108
+126,gte,correcta,8,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.834376
+126,gte,correcta,8,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,76,0.832197
+126,gte,correcta,8,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,70,0.820932
+126,gte,correcta,8,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,30,0.818707
+126,gte,correcta,9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,48,0.913164
+126,gte,correcta,9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,49,0.86461
+126,gte,correcta,9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,47,0.847284
+126,gte,correcta,9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,56,0.840297
+126,gte,correcta,9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,37,0.837659
+126,gte,correcta,10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.857424
+126,gte,correcta,10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,19,0.849096
+126,gte,correcta,10,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.843136
+126,gte,correcta,10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.841297
+126,gte,correcta,10,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.839691
+126,gte,correcta,11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.912607
+126,gte,correcta,11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,33,0.899598
+126,gte,correcta,11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,40,0.893745
+126,gte,correcta,11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,43,0.883587
+126,gte,correcta,11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.875147
+126,gte,correcta,12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.858845
+126,gte,correcta,12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,58,0.853385
+126,gte,correcta,12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.849556
+126,gte,correcta,12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,68,0.84754
+126,gte,correcta,12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,10,0.846774
+126,gte,correcta,13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,204,0.913806
+126,gte,correcta,13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.912201
+126,gte,correcta,13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.906693
+126,gte,correcta,13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,9,0.905168
+126,gte,correcta,13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,2,0.900048
+126,gte,correcta,14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,49,0.93909
+126,gte,correcta,14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,115,0.931712
+126,gte,correcta,14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.92775
+126,gte,correcta,14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.92103
+126,gte,correcta,14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,28,0.919463
+126,gte,correcta,15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,77,0.934943
+126,gte,correcta,15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,78,0.932585
+126,gte,correcta,15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,75,0.918219
+126,gte,correcta,15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,104,0.915697
+126,gte,correcta,15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.914009
+126,gte,correcta,16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,63,0.894657
+126,gte,correcta,16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,64,0.892381
+126,gte,correcta,16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,65,0.855493
+126,gte,correcta,16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,169,0.845804
+126,gte,correcta,16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,62,0.843032
+126,gte,correcta,17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.870552
+126,gte,correcta,17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.808071
+126,gte,correcta,17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,31,0.798743
+126,gte,correcta,17,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,60,0.794001
+126,gte,correcta,17,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,61,0.789371
+126,gte,correcta,18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,34,0.964179
+126,gte,correcta,18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,33,0.962475
+126,gte,correcta,18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.947757
+126,gte,correcta,18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.945484
+126,gte,correcta,18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,35,0.93503
+126,gte,correcta,19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,71,0.946273
+126,gte,correcta,19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,68,0.922035
+126,gte,correcta,19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,106,0.910534
+126,gte,correcta,19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.910417
+126,gte,correcta,19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,69,0.906848
+126,gte,correcta,20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,184,0.86018
+126,gte,correcta,20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,185,0.84182
+126,gte,correcta,20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,187,0.841183
+126,gte,correcta,20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,194,0.839235
+126,gte,correcta,20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,111,0.833436
+126,gte,correcta,21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,40,0.940892
+126,gte,correcta,21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,87,0.928728
+126,gte,correcta,21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.918399
+126,gte,correcta,21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.916629
+126,gte,correcta,21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,99,0.911765
+126,gte,correcta,22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,45,0.870691
+126,gte,correcta,22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.860938
+126,gte,correcta,22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,47,0.84007
+126,gte,correcta,22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,155,0.827444
+126,gte,correcta,22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,195,0.822087
+126,gte,correcta,23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,108,0.932472
+126,gte,correcta,23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.92966
+126,gte,correcta,23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.91693
+126,gte,correcta,23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,43,0.904966
+126,gte,correcta,23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,120,0.904832
+126,gte,correcta,24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,98,0.923103
+126,gte,correcta,24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,96,0.919705
+126,gte,correcta,24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.91412
+126,gte,correcta,24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,95,0.909967
+126,gte,correcta,24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,80,0.903636
+126,e5,correcta (query: / passage:),1,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,35,0.874697
+126,e5,correcta (query: / passage:),1,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,34,0.864706
+126,e5,correcta (query: / passage:),1,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,64,0.837461
+126,e5,correcta (query: / passage:),1,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,66,0.831078
+126,e5,correcta (query: / passage:),1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.826807
+126,e5,correcta (query: / passage:),2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,40,0.856299
+126,e5,correcta (query: / passage:),2,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.852703
+126,e5,correcta (query: / passage:),2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.843513
+126,e5,correcta (query: / passage:),2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.839955
+126,e5,correcta (query: / passage:),2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.830822
+126,e5,correcta (query: / passage:),3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.885413
+126,e5,correcta (query: / passage:),3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.85317
+126,e5,correcta (query: / passage:),3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.847803
+126,e5,correcta (query: / passage:),3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.84181
+126,e5,correcta (query: / passage:),3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.834793
+126,e5,correcta (query: / passage:),4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.846994
+126,e5,correcta (query: / passage:),4,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.846541
+126,e5,correcta (query: / passage:),4,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.844212
+126,e5,correcta (query: / passage:),4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.842934
+126,e5,correcta (query: / passage:),4,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.841034
+126,e5,correcta (query: / passage:),5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.849649
+126,e5,correcta (query: / passage:),5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,22,0.848636
+126,e5,correcta (query: / passage:),5,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,25,0.834433
+126,e5,correcta (query: / passage:),5,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.826796
+126,e5,correcta (query: / passage:),5,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,139,0.823673
+126,e5,correcta (query: / passage:),6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.87081
+126,e5,correcta (query: / passage:),6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.857572
+126,e5,correcta (query: / passage:),6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.852452
+126,e5,correcta (query: / passage:),6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,58,0.794881
+126,e5,correcta (query: / passage:),6,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,45,0.794388
+126,e5,correcta (query: / passage:),7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,47,0.849421
+126,e5,correcta (query: / passage:),7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,56,0.823184
+126,e5,correcta (query: / passage:),7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.821532
+126,e5,correcta (query: / passage:),7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.81173
+126,e5,correcta (query: / passage:),7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,57,0.810746
+126,e5,correcta (query: / passage:),8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.873545
+126,e5,correcta (query: / passage:),8,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,199,0.801346
+126,e5,correcta (query: / passage:),8,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,30,0.799346
+126,e5,correcta (query: / passage:),8,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,2,0.797161
+126,e5,correcta (query: / passage:),8,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,63,0.796845
+126,e5,correcta (query: / passage:),9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,48,0.823907
+126,e5,correcta (query: / passage:),9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,68,0.806192
+126,e5,correcta (query: / passage:),9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,56,0.796263
+126,e5,correcta (query: / passage:),9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,37,0.794951
+126,e5,correcta (query: / passage:),9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,57,0.794227
+126,e5,correcta (query: / passage:),10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.838322
+126,e5,correcta (query: / passage:),10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.827982
+126,e5,correcta (query: / passage:),10,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.82486
+126,e5,correcta (query: / passage:),10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,30,0.815025
+126,e5,correcta (query: / passage:),10,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,41,0.809504
+126,e5,correcta (query: / passage:),11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.889205
+126,e5,correcta (query: / passage:),11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,40,0.88054
+126,e5,correcta (query: / passage:),11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,33,0.863554
+126,e5,correcta (query: / passage:),11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,43,0.863371
+126,e5,correcta (query: / passage:),11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.857303
+126,e5,correcta (query: / passage:),12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,72,0.845177
+126,e5,correcta (query: / passage:),12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,74,0.840082
+126,e5,correcta (query: / passage:),12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.837271
+126,e5,correcta (query: / passage:),12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.834237
+126,e5,correcta (query: / passage:),12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.833838
+126,e5,correcta (query: / passage:),13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.851627
+126,e5,correcta (query: / passage:),13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.843274
+126,e5,correcta (query: / passage:),13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,6,0.830979
+126,e5,correcta (query: / passage:),13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.830182
+126,e5,correcta (query: / passage:),13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,146,0.828109
+126,e5,correcta (query: / passage:),14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,49,0.91681
+126,e5,correcta (query: / passage:),14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,65,0.90398
+126,e5,correcta (query: / passage:),14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,28,0.894834
+126,e5,correcta (query: / passage:),14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,48,0.884472
+126,e5,correcta (query: / passage:),14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,50,0.876731
+126,e5,correcta (query: / passage:),15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,77,0.892157
+126,e5,correcta (query: / passage:),15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,78,0.887297
+126,e5,correcta (query: / passage:),15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,75,0.880923
+126,e5,correcta (query: / passage:),15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,106,0.877852
+126,e5,correcta (query: / passage:),15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,76,0.873263
+126,e5,correcta (query: / passage:),16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,63,0.860293
+126,e5,correcta (query: / passage:),16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,64,0.859035
+126,e5,correcta (query: / passage:),16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,155,0.839178
+126,e5,correcta (query: / passage:),16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,81,0.837242
+126,e5,correcta (query: / passage:),16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,65,0.830793
+126,e5,correcta (query: / passage:),17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.863444
+126,e5,correcta (query: / passage:),17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.836012
+126,e5,correcta (query: / passage:),17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,63,0.825505
+126,e5,correcta (query: / passage:),17,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,63,0.817191
+126,e5,correcta (query: / passage:),17,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,32,0.815521
+126,e5,correcta (query: / passage:),18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,34,0.916231
+126,e5,correcta (query: / passage:),18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,33,0.914532
+126,e5,correcta (query: / passage:),18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.902276
+126,e5,correcta (query: / passage:),18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.899483
+126,e5,correcta (query: / passage:),18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,163,0.883579
+126,e5,correcta (query: / passage:),19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,71,0.893937
+126,e5,correcta (query: / passage:),19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,78,0.881
+126,e5,correcta (query: / passage:),19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,77,0.875866
+126,e5,correcta (query: / passage:),19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,69,0.874897
+126,e5,correcta (query: / passage:),19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,75,0.874415
+126,e5,correcta (query: / passage:),20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,92,0.867783
+126,e5,correcta (query: / passage:),20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,94,0.867118
+126,e5,correcta (query: / passage:),20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,185,0.862702
+126,e5,correcta (query: / passage:),20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,184,0.851733
+126,e5,correcta (query: / passage:),20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.850716
+126,e5,correcta (query: / passage:),21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,40,0.900963
+126,e5,correcta (query: / passage:),21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,69,0.891519
+126,e5,correcta (query: / passage:),21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,79,0.88506
+126,e5,correcta (query: / passage:),21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,87,0.884443
+126,e5,correcta (query: / passage:),21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,98,0.883003
+126,e5,correcta (query: / passage:),22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,45,0.885971
+126,e5,correcta (query: / passage:),22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.856566
+126,e5,correcta (query: / passage:),22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,155,0.840105
+126,e5,correcta (query: / passage:),22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,47,0.839535
+126,e5,correcta (query: / passage:),22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,188,0.833841
+126,e5,correcta (query: / passage:),23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,108,0.897301
+126,e5,correcta (query: / passage:),23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,199,0.870073
+126,e5,correcta (query: / passage:),23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,1,0.864999
+126,e5,correcta (query: / passage:),23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.860797
+126,e5,correcta (query: / passage:),23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.860433
+126,e5,correcta (query: / passage:),24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,98,0.881281
+126,e5,correcta (query: / passage:),24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,95,0.877153
+126,e5,correcta (query: / passage:),24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,96,0.874432
+126,e5,correcta (query: / passage:),24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,80,0.871692
+126,e5,correcta (query: / passage:),24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,69,0.870698
+126,e5,incorrecta (sin prefijos),1,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,35,0.863376
+126,e5,incorrecta (sin prefijos),1,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,34,0.851321
+126,e5,incorrecta (sin prefijos),1,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,64,0.842909
+126,e5,incorrecta (sin prefijos),1,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,66,0.833992
+126,e5,incorrecta (sin prefijos),1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.825167
+126,e5,incorrecta (sin prefijos),2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.859814
+126,e5,incorrecta (sin prefijos),2,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,40,0.850221
+126,e5,incorrecta (sin prefijos),2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.841677
+126,e5,incorrecta (sin prefijos),2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.841203
+126,e5,incorrecta (sin prefijos),2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,73,0.83809
+126,e5,incorrecta (sin prefijos),3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.886762
+126,e5,incorrecta (sin prefijos),3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.84769
+126,e5,incorrecta (sin prefijos),3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.845122
+126,e5,incorrecta (sin prefijos),3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.836845
+126,e5,incorrecta (sin prefijos),3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.836639
+126,e5,incorrecta (sin prefijos),4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.843567
+126,e5,incorrecta (sin prefijos),4,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.840601
+126,e5,incorrecta (sin prefijos),4,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.839
+126,e5,incorrecta (sin prefijos),4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.838603
+126,e5,incorrecta (sin prefijos),4,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,25,0.834171
+126,e5,incorrecta (sin prefijos),5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,22,0.846375
+126,e5,incorrecta (sin prefijos),5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.837174
+126,e5,incorrecta (sin prefijos),5,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,25,0.830706
+126,e5,incorrecta (sin prefijos),5,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,137,0.81687
+126,e5,incorrecta (sin prefijos),5,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,65,0.814388
+126,e5,incorrecta (sin prefijos),6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.871819
+126,e5,incorrecta (sin prefijos),6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.85984
+126,e5,incorrecta (sin prefijos),6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.853701
+126,e5,incorrecta (sin prefijos),6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,58,0.810364
+126,e5,incorrecta (sin prefijos),6,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,45,0.809352
+126,e5,incorrecta (sin prefijos),7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,47,0.870313
+126,e5,incorrecta (sin prefijos),7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,56,0.845453
+126,e5,incorrecta (sin prefijos),7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,54,0.831697
+126,e5,incorrecta (sin prefijos),7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,57,0.826576
+126,e5,incorrecta (sin prefijos),7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.824342
+126,e5,incorrecta (sin prefijos),8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,53,0.87178
+126,e5,incorrecta (sin prefijos),8,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,199,0.818584
+126,e5,incorrecta (sin prefijos),8,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,70,0.812145
+126,e5,incorrecta (sin prefijos),8,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,131,0.811731
+126,e5,incorrecta (sin prefijos),8,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,137,0.811553
+126,e5,incorrecta (sin prefijos),9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,48,0.838769
+126,e5,incorrecta (sin prefijos),9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,68,0.81957
+126,e5,incorrecta (sin prefijos),9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,56,0.816651
+126,e5,incorrecta (sin prefijos),9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,49,0.811996
+126,e5,incorrecta (sin prefijos),9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,37,0.811064
+126,e5,incorrecta (sin prefijos),10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.836963
+126,e5,incorrecta (sin prefijos),10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.824188
+126,e5,incorrecta (sin prefijos),10,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.821967
+126,e5,incorrecta (sin prefijos),10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,30,0.814067
+126,e5,incorrecta (sin prefijos),10,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.808029
+126,e5,incorrecta (sin prefijos),11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,38,0.886999
+126,e5,incorrecta (sin prefijos),11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,40,0.876259
+126,e5,incorrecta (sin prefijos),11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,33,0.862268
+126,e5,incorrecta (sin prefijos),11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,43,0.858477
+126,e5,incorrecta (sin prefijos),11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.850688
+126,e5,incorrecta (sin prefijos),12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,72,0.849396
+126,e5,incorrecta (sin prefijos),12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.848692
+126,e5,incorrecta (sin prefijos),12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,74,0.844721
+126,e5,incorrecta (sin prefijos),12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,55,0.842581
+126,e5,incorrecta (sin prefijos),12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,73,0.834288
+126,e5,incorrecta (sin prefijos),13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.848355
+126,e5,incorrecta (sin prefijos),13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.843678
+126,e5,incorrecta (sin prefijos),13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,146,0.838035
+126,e5,incorrecta (sin prefijos),13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.837241
+126,e5,incorrecta (sin prefijos),13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,6,0.831159
+126,e5,incorrecta (sin prefijos),14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,49,0.911376
+126,e5,incorrecta (sin prefijos),14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,65,0.899062
+126,e5,incorrecta (sin prefijos),14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,28,0.892405
+126,e5,incorrecta (sin prefijos),14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.889543
+126,e5,incorrecta (sin prefijos),14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,48,0.883146
+126,e5,incorrecta (sin prefijos),15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,77,0.879621
+126,e5,incorrecta (sin prefijos),15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,78,0.875241
+126,e5,incorrecta (sin prefijos),15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,106,0.870537
+126,e5,incorrecta (sin prefijos),15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,75,0.866844
+126,e5,incorrecta (sin prefijos),15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.864942
+126,e5,incorrecta (sin prefijos),16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,63,0.848749
+126,e5,incorrecta (sin prefijos),16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,64,0.846439
+126,e5,incorrecta (sin prefijos),16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,155,0.831727
+126,e5,incorrecta (sin prefijos),16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,65,0.827289
+126,e5,incorrecta (sin prefijos),16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,178,0.822207
+126,e5,incorrecta (sin prefijos),17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.846746
+126,e5,incorrecta (sin prefijos),17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.829485
+126,e5,incorrecta (sin prefijos),17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,63,0.815521
+126,e5,incorrecta (sin prefijos),17,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,32,0.808717
+126,e5,incorrecta (sin prefijos),17,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,31,0.804059
+126,e5,incorrecta (sin prefijos),18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,34,0.913036
+126,e5,incorrecta (sin prefijos),18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,33,0.912423
+126,e5,incorrecta (sin prefijos),18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.898966
+126,e5,incorrecta (sin prefijos),18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,101,0.897418
+126,e5,incorrecta (sin prefijos),18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,163,0.888034
+126,e5,incorrecta (sin prefijos),19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,71,0.884384
+126,e5,incorrecta (sin prefijos),19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,78,0.872992
+126,e5,incorrecta (sin prefijos),19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.870751
+126,e5,incorrecta (sin prefijos),19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,106,0.870359
+126,e5,incorrecta (sin prefijos),19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,69,0.869915
+126,e5,incorrecta (sin prefijos),20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,185,0.85693
+126,e5,incorrecta (sin prefijos),20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,92,0.85072
+126,e5,incorrecta (sin prefijos),20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,94,0.849218
+126,e5,incorrecta (sin prefijos),20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,67,0.842242
+126,e5,incorrecta (sin prefijos),20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,184,0.840298
+126,e5,incorrecta (sin prefijos),21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,40,0.884872
+126,e5,incorrecta (sin prefijos),21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,69,0.88317
+126,e5,incorrecta (sin prefijos),21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.882721
+126,e5,incorrecta (sin prefijos),21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,87,0.878332
+126,e5,incorrecta (sin prefijos),21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,79,0.877216
+126,e5,incorrecta (sin prefijos),22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,45,0.874265
+126,e5,incorrecta (sin prefijos),22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.855994
+126,e5,incorrecta (sin prefijos),22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,47,0.840181
+126,e5,incorrecta (sin prefijos),22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,155,0.830138
+126,e5,incorrecta (sin prefijos),22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,188,0.829755
+126,e5,incorrecta (sin prefijos),23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.87983
+126,e5,incorrecta (sin prefijos),23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,108,0.874434
+126,e5,incorrecta (sin prefijos),23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,199,0.873015
+126,e5,incorrecta (sin prefijos),23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,1,0.861716
+126,e5,incorrecta (sin prefijos),23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,149,0.859676
+126,e5,incorrecta (sin prefijos),24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,95,0.873963
+126,e5,incorrecta (sin prefijos),24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,98,0.87108
+126,e5,incorrecta (sin prefijos),24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,75,0.862898
+126,e5,incorrecta (sin prefijos),24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,80,0.862589
+126,e5,incorrecta (sin prefijos),24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.86245
+508,gte,correcta,1,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.917601
+508,gte,correcta,1,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.857715
+508,gte,correcta,1,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.849416
+508,gte,correcta,1,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.845693
+508,gte,correcta,1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.844902
+508,gte,correcta,2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.894668
+508,gte,correcta,2,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.871272
+508,gte,correcta,2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.867698
+508,gte,correcta,2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.859065
+508,gte,correcta,2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.858337
+508,gte,correcta,3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.931697
+508,gte,correcta,3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.863971
+508,gte,correcta,3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,11,0.854326
+508,gte,correcta,3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.852933
+508,gte,correcta,3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.851333
+508,gte,correcta,4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.878704
+508,gte,correcta,4,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.87548
+508,gte,correcta,4,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,6,0.868612
+508,gte,correcta,4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,7,0.830668
+508,gte,correcta,4,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.823599
+508,gte,correcta,5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,7,0.848338
+508,gte,correcta,5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.818614
+508,gte,correcta,5,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,6,0.809977
+508,gte,correcta,5,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,10,0.809284
+508,gte,correcta,5,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.790834
+508,gte,correcta,6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.841887
+508,gte,correcta,6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.829085
+508,gte,correcta,6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,19,0.802288
+508,gte,correcta,6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.800238
+508,gte,correcta,6,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.798408
+508,gte,correcta,7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.877752
+508,gte,correcta,7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.836567
+508,gte,correcta,7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.835474
+508,gte,correcta,7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,19,0.829417
+508,gte,correcta,7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.827712
+508,gte,correcta,8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.854822
+508,gte,correcta,8,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.80988
+508,gte,correcta,8,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.806792
+508,gte,correcta,8,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.805711
+508,gte,correcta,8,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.805665
+508,gte,correcta,9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.900608
+508,gte,correcta,9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.82862
+508,gte,correcta,9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.827231
+508,gte,correcta,9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.823249
+508,gte,correcta,9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.822373
+508,gte,correcta,10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.859846
+508,gte,correcta,10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.846112
+508,gte,correcta,10,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.842228
+508,gte,correcta,10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,11,0.837563
+508,gte,correcta,10,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.835279
+508,gte,correcta,11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.905845
+508,gte,correcta,11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.882915
+508,gte,correcta,11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.874443
+508,gte,correcta,11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.863536
+508,gte,correcta,11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.858511
+508,gte,correcta,12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.856797
+508,gte,correcta,12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,19,0.839239
+508,gte,correcta,12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.838166
+508,gte,correcta,12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.836263
+508,gte,correcta,12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,2,0.830607
+508,gte,correcta,13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,29,0.898309
+508,gte,correcta,13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.897145
+508,gte,correcta,13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.88852
+508,gte,correcta,13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,22,0.886978
+508,gte,correcta,13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.886545
+508,gte,correcta,14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.920642
+508,gte,correcta,14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.912538
+508,gte,correcta,14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.909563
+508,gte,correcta,14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.907991
+508,gte,correcta,14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,6,0.903954
+508,gte,correcta,15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,18,0.920491
+508,gte,correcta,15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.909583
+508,gte,correcta,15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.895542
+508,gte,correcta,15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.891535
+508,gte,correcta,15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.890119
+508,gte,correcta,16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.875849
+508,gte,correcta,16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.818786
+508,gte,correcta,16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.813584
+508,gte,correcta,16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,11,0.810842
+508,gte,correcta,16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,43,0.809168
+508,gte,correcta,17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.831471
+508,gte,correcta,17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,4,0.784346
+508,gte,correcta,17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,7,0.765521
+508,gte,correcta,17,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,2,0.761973
+508,gte,correcta,17,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.759508
+508,gte,correcta,18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,9,0.962125
+508,gte,correcta,18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.92939
+508,gte,correcta,18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,24,0.904097
+508,gte,correcta,18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,6,0.891021
+508,gte,correcta,18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,39,0.888242
+508,gte,correcta,19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.925152
+508,gte,correcta,19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.897073
+508,gte,correcta,19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.885763
+508,gte,correcta,19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,28,0.882697
+508,gte,correcta,19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.882623
+508,gte,correcta,20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,45,0.83842
+508,gte,correcta,20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,22,0.822112
+508,gte,correcta,20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,37,0.821743
+508,gte,correcta,20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,26,0.817869
+508,gte,correcta,20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,48,0.813728
+508,gte,correcta,21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.922899
+508,gte,correcta,21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,29,0.910626
+508,gte,correcta,21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,6,0.9073
+508,gte,correcta,21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,13,0.907259
+508,gte,correcta,21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.906686
+508,gte,correcta,22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.836639
+508,gte,correcta,22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,11,0.813037
+508,gte,correcta,22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.810422
+508,gte,correcta,22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,13,0.803978
+508,gte,correcta,22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,37,0.802426
+508,gte,correcta,23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.908643
+508,gte,correcta,23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,29,0.901155
+508,gte,correcta,23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,26,0.897693
+508,gte,correcta,23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,1,0.894364
+508,gte,correcta,23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.892532
+508,gte,correcta,24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.927185
+508,gte,correcta,24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.895042
+508,gte,correcta,24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.887351
+508,gte,correcta,24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.886509
+508,gte,correcta,24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.885037
+508,e5,correcta (query: / passage:),1,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.864561
+508,e5,correcta (query: / passage:),1,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.832614
+508,e5,correcta (query: / passage:),1,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.814514
+508,e5,correcta (query: / passage:),1,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,25,0.81403
+508,e5,correcta (query: / passage:),1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.808552
+508,e5,correcta (query: / passage:),2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.84296
+508,e5,correcta (query: / passage:),2,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.830094
+508,e5,correcta (query: / passage:),2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.824426
+508,e5,correcta (query: / passage:),2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.820517
+508,e5,correcta (query: / passage:),2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.811341
+508,e5,correcta (query: / passage:),3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.873304
+508,e5,correcta (query: / passage:),3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.84328
+508,e5,correcta (query: / passage:),3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,11,0.823417
+508,e5,correcta (query: / passage:),3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.813236
+508,e5,correcta (query: / passage:),3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.810249
+508,e5,correcta (query: / passage:),4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,0,0.837622
+508,e5,correcta (query: / passage:),4,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.837599
+508,e5,correcta (query: / passage:),4,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.835444
+508,e5,correcta (query: / passage:),4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,6,0.830645
+508,e5,correcta (query: / passage:),4,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.822157
+508,e5,correcta (query: / passage:),5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,7,0.845592
+508,e5,correcta (query: / passage:),5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.831869
+508,e5,correcta (query: / passage:),5,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,30,0.810387
+508,e5,correcta (query: / passage:),5,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.810306
+508,e5,correcta (query: / passage:),5,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,33,0.808536
+508,e5,correcta (query: / passage:),6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.813869
+508,e5,correcta (query: / passage:),6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.813726
+508,e5,correcta (query: / passage:),6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,19,0.812418
+508,e5,correcta (query: / passage:),6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,22,0.794187
+508,e5,correcta (query: / passage:),6,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,32,0.790932
+508,e5,correcta (query: / passage:),7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.837138
+508,e5,correcta (query: / passage:),7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.836204
+508,e5,correcta (query: / passage:),7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.814346
+508,e5,correcta (query: / passage:),7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.809879
+508,e5,correcta (query: / passage:),7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.807752
+508,e5,correcta (query: / passage:),8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.850439
+508,e5,correcta (query: / passage:),8,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.806468
+508,e5,correcta (query: / passage:),8,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.801884
+508,e5,correcta (query: / passage:),8,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,11,0.798437
+508,e5,correcta (query: / passage:),8,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.797241
+508,e5,correcta (query: / passage:),9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.824923
+508,e5,correcta (query: / passage:),9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.795934
+508,e5,correcta (query: / passage:),9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.795029
+508,e5,correcta (query: / passage:),9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.794256
+508,e5,correcta (query: / passage:),9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.794051
+508,e5,correcta (query: / passage:),10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.837316
+508,e5,correcta (query: / passage:),10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.820566
+508,e5,correcta (query: / passage:),10,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,2,0.812052
+508,e5,correcta (query: / passage:),10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.811343
+508,e5,correcta (query: / passage:),10,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.802907
+508,e5,correcta (query: / passage:),11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.880533
+508,e5,correcta (query: / passage:),11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.868065
+508,e5,correcta (query: / passage:),11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.865151
+508,e5,correcta (query: / passage:),11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.851607
+508,e5,correcta (query: / passage:),11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.850616
+508,e5,correcta (query: / passage:),12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.833541
+508,e5,correcta (query: / passage:),12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,2,0.833536
+508,e5,correcta (query: / passage:),12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.828887
+508,e5,correcta (query: / passage:),12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.827779
+508,e5,correcta (query: / passage:),12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.823059
+508,e5,correcta (query: / passage:),13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,2,0.836894
+508,e5,correcta (query: / passage:),13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.821692
+508,e5,correcta (query: / passage:),13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,4,0.81992
+508,e5,correcta (query: / passage:),13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.818334
+508,e5,correcta (query: / passage:),13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.810695
+508,e5,correcta (query: / passage:),14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.89395
+508,e5,correcta (query: / passage:),14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.886561
+508,e5,correcta (query: / passage:),14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.885676
+508,e5,correcta (query: / passage:),14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.869871
+508,e5,correcta (query: / passage:),14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,2,0.866416
+508,e5,correcta (query: / passage:),15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,18,0.872879
+508,e5,correcta (query: / passage:),15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.872793
+508,e5,correcta (query: / passage:),15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,42,0.857014
+508,e5,correcta (query: / passage:),15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.855697
+508,e5,correcta (query: / passage:),15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.85314
+508,e5,correcta (query: / passage:),16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.839139
+508,e5,correcta (query: / passage:),16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.825965
+508,e5,correcta (query: / passage:),16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.822518
+508,e5,correcta (query: / passage:),16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,43,0.822252
+508,e5,correcta (query: / passage:),16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.821726
+508,e5,correcta (query: / passage:),17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.827778
+508,e5,correcta (query: / passage:),17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.816347
+508,e5,correcta (query: / passage:),17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,40,0.810489
+508,e5,correcta (query: / passage:),17,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,30,0.810195
+508,e5,correcta (query: / passage:),17,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,9,0.808403
+508,e5,correcta (query: / passage:),18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,9,0.901103
+508,e5,correcta (query: / passage:),18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.882035
+508,e5,correcta (query: / passage:),18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,39,0.868721
+508,e5,correcta (query: / passage:),18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,24,0.867364
+508,e5,correcta (query: / passage:),18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,7,0.841845
+508,e5,correcta (query: / passage:),19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.885203
+508,e5,correcta (query: / passage:),19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.8635
+508,e5,correcta (query: / passage:),19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.857641
+508,e5,correcta (query: / passage:),19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,18,0.855806
+508,e5,correcta (query: / passage:),19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.853579
+508,e5,correcta (query: / passage:),20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,45,0.854193
+508,e5,correcta (query: / passage:),20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,22,0.848604
+508,e5,correcta (query: / passage:),20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.843228
+508,e5,correcta (query: / passage:),20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,37,0.82878
+508,e5,correcta (query: / passage:),20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.827677
+508,e5,correcta (query: / passage:),21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.892596
+508,e5,correcta (query: / passage:),21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.879757
+508,e5,correcta (query: / passage:),21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.873967
+508,e5,correcta (query: / passage:),21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.870259
+508,e5,correcta (query: / passage:),21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,11,0.8693
+508,e5,correcta (query: / passage:),22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.844783
+508,e5,correcta (query: / passage:),22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,11,0.844342
+508,e5,correcta (query: / passage:),22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.826758
+508,e5,correcta (query: / passage:),22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,13,0.822647
+508,e5,correcta (query: / passage:),22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,37,0.817027
+508,e5,correcta (query: / passage:),23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.866956
+508,e5,correcta (query: / passage:),23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,1,0.861013
+508,e5,correcta (query: / passage:),23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.860797
+508,e5,correcta (query: / passage:),23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,26,0.858139
+508,e5,correcta (query: / passage:),23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,29,0.852253
+508,e5,correcta (query: / passage:),24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.877533
+508,e5,correcta (query: / passage:),24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.867455
+508,e5,correcta (query: / passage:),24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.859195
+508,e5,correcta (query: / passage:),24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,22,0.858407
+508,e5,correcta (query: / passage:),24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.850801
+508,e5,incorrecta (sin prefijos),1,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,12,0.854905
+508,e5,incorrecta (sin prefijos),1,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.831323
+508,e5,incorrecta (sin prefijos),1,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,25,0.826719
+508,e5,incorrecta (sin prefijos),1,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.820073
+508,e5,incorrecta (sin prefijos),1,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.817193
+508,e5,incorrecta (sin prefijos),2,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.844886
+508,e5,incorrecta (sin prefijos),2,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.839804
+508,e5,incorrecta (sin prefijos),2,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.836806
+508,e5,incorrecta (sin prefijos),2,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.836778
+508,e5,incorrecta (sin prefijos),2,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,0,0.830363
+508,e5,incorrecta (sin prefijos),3,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.86939
+508,e5,incorrecta (sin prefijos),3,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.841551
+508,e5,incorrecta (sin prefijos),3,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,11,0.82532
+508,e5,incorrecta (sin prefijos),3,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,4,0.815127
+508,e5,incorrecta (sin prefijos),3,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.815051
+508,e5,incorrecta (sin prefijos),4,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,0,0.84827
+508,e5,incorrecta (sin prefijos),4,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.835834
+508,e5,incorrecta (sin prefijos),4,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,6,0.835142
+508,e5,incorrecta (sin prefijos),4,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,20,0.832927
+508,e5,incorrecta (sin prefijos),4,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.826476
+508,e5,incorrecta (sin prefijos),5,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,7,0.838529
+508,e5,incorrecta (sin prefijos),5,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,21,0.82215
+508,e5,incorrecta (sin prefijos),5,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,31,0.808411
+508,e5,incorrecta (sin prefijos),5,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.807093
+508,e5,incorrecta (sin prefijos),5,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,30,0.801933
+508,e5,incorrecta (sin prefijos),6,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,19,0.825324
+508,e5,incorrecta (sin prefijos),6,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.823085
+508,e5,incorrecta (sin prefijos),6,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.819341
+508,e5,incorrecta (sin prefijos),6,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,29,0.810607
+508,e5,incorrecta (sin prefijos),6,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,22,0.808049
+508,e5,incorrecta (sin prefijos),7,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.85998
+508,e5,incorrecta (sin prefijos),7,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.847494
+508,e5,incorrecta (sin prefijos),7,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.835053
+508,e5,incorrecta (sin prefijos),7,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.83078
+508,e5,incorrecta (sin prefijos),7,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.829778
+508,e5,incorrecta (sin prefijos),8,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,17,0.850717
+508,e5,incorrecta (sin prefijos),8,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.811957
+508,e5,incorrecta (sin prefijos),8,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.809382
+508,e5,incorrecta (sin prefijos),8,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,11,0.80916
+508,e5,incorrecta (sin prefijos),8,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,48,0.808057
+508,e5,incorrecta (sin prefijos),9,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,16,0.84331
+508,e5,incorrecta (sin prefijos),9,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.818804
+508,e5,incorrecta (sin prefijos),9,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,15,0.817796
+508,e5,incorrecta (sin prefijos),9,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,27,0.816775
+508,e5,incorrecta (sin prefijos),9,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.813593
+508,e5,incorrecta (sin prefijos),10,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,9,0.835105
+508,e5,incorrecta (sin prefijos),10,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,5,0.823307
+508,e5,incorrecta (sin prefijos),10,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,8,0.812967
+508,e5,incorrecta (sin prefijos),10,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,2,0.80734
+508,e5,incorrecta (sin prefijos),10,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,28,0.804831
+508,e5,incorrecta (sin prefijos),11,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,13,0.873419
+508,e5,incorrecta (sin prefijos),11,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,14,0.870565
+508,e5,incorrecta (sin prefijos),11,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,3,0.861398
+508,e5,incorrecta (sin prefijos),11,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,26,0.850861
+508,e5,incorrecta (sin prefijos),11,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.849243
+508,e5,incorrecta (sin prefijos),12,1,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,18,0.840657
+508,e5,incorrecta (sin prefijos),12,2,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,23,0.836651
+508,e5,incorrecta (sin prefijos),12,3,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,2,0.836514
+508,e5,incorrecta (sin prefijos),12,4,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,24,0.836021
+508,e5,incorrecta (sin prefijos),12,5,46fed5de-c934-4d83-98bb-2201d8c6e2e0,attention_is_all_you_need.pdf,1,0.831159
+508,e5,incorrecta (sin prefijos),13,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,2,0.833789
+508,e5,incorrecta (sin prefijos),13,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.82914
+508,e5,incorrecta (sin prefijos),13,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,4,0.82373
+508,e5,incorrecta (sin prefijos),13,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.822728
+508,e5,incorrecta (sin prefijos),13,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.822541
+508,e5,incorrecta (sin prefijos),14,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.884202
+508,e5,incorrecta (sin prefijos),14,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.881694
+508,e5,incorrecta (sin prefijos),14,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.877211
+508,e5,incorrecta (sin prefijos),14,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,0,0.871431
+508,e5,incorrecta (sin prefijos),14,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,43,0.858284
+508,e5,incorrecta (sin prefijos),15,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.865337
+508,e5,incorrecta (sin prefijos),15,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,18,0.856807
+508,e5,incorrecta (sin prefijos),15,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,42,0.851373
+508,e5,incorrecta (sin prefijos),15,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,3,0.846188
+508,e5,incorrecta (sin prefijos),15,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.845147
+508,e5,incorrecta (sin prefijos),16,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.83648
+508,e5,incorrecta (sin prefijos),16,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,15,0.828061
+508,e5,incorrecta (sin prefijos),16,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,43,0.819597
+508,e5,incorrecta (sin prefijos),16,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,18,0.819036
+508,e5,incorrecta (sin prefijos),16,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.817903
+508,e5,incorrecta (sin prefijos),17,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,5,0.81707
+508,e5,incorrecta (sin prefijos),17,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,9,0.801907
+508,e5,incorrecta (sin prefijos),17,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.801089
+508,e5,incorrecta (sin prefijos),17,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,30,0.797623
+508,e5,incorrecta (sin prefijos),17,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,43,0.797096
+508,e5,incorrecta (sin prefijos),18,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,9,0.901539
+508,e5,incorrecta (sin prefijos),18,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.878184
+508,e5,incorrecta (sin prefijos),18,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,39,0.870807
+508,e5,incorrecta (sin prefijos),18,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,24,0.861377
+508,e5,incorrecta (sin prefijos),18,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,40,0.843422
+508,e5,incorrecta (sin prefijos),19,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.876105
+508,e5,incorrecta (sin prefijos),19,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.859799
+508,e5,incorrecta (sin prefijos),19,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.849343
+508,e5,incorrecta (sin prefijos),19,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.848934
+508,e5,incorrecta (sin prefijos),19,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,18,0.84735
+508,e5,incorrecta (sin prefijos),20,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,45,0.848389
+508,e5,incorrecta (sin prefijos),20,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,22,0.839837
+508,e5,incorrecta (sin prefijos),20,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.831704
+508,e5,incorrecta (sin prefijos),20,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,38,0.824333
+508,e5,incorrecta (sin prefijos),20,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,36,0.823983
+508,e5,incorrecta (sin prefijos),21,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.881721
+508,e5,incorrecta (sin prefijos),21,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,8,0.872673
+508,e5,incorrecta (sin prefijos),21,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.865107
+508,e5,incorrecta (sin prefijos),21,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,49,0.86461
+508,e5,incorrecta (sin prefijos),21,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.863383
+508,e5,incorrecta (sin prefijos),22,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,12,0.839006
+508,e5,incorrecta (sin prefijos),22,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,11,0.835382
+508,e5,incorrecta (sin prefijos),22,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,10,0.823085
+508,e5,incorrecta (sin prefijos),22,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,16,0.816892
+508,e5,incorrecta (sin prefijos),22,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,13,0.816432
+508,e5,incorrecta (sin prefijos),23,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,25,0.86279
+508,e5,incorrecta (sin prefijos),23,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,26,0.855805
+508,e5,incorrecta (sin prefijos),23,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,46,0.855462
+508,e5,incorrecta (sin prefijos),23,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,29,0.854872
+508,e5,incorrecta (sin prefijos),23,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,1,0.854704
+508,e5,incorrecta (sin prefijos),24,1,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,23,0.869046
+508,e5,incorrecta (sin prefijos),24,2,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,17,0.860259
+508,e5,incorrecta (sin prefijos),24,3,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,22,0.85272
+508,e5,incorrecta (sin prefijos),24,4,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,19,0.851615
+508,e5,incorrecta (sin prefijos),24,5,ad765620-d0df-4a4f-82c5-b91e42eab935,content.pdf,20,0.845231

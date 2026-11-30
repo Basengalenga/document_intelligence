@@ -1,0 +1,8 @@
+chunking,modelo,configuracion,recall@5,r_cap@5,hit@5,recall@5_cortas,r_cap@5_cortas,hit@5_cortas,recall@5_largas,r_cap@5_largas,hit@5_largas,preguntas_evaluadas
+126,simcse,correcta,0.416,0.416,0.6667,0.3556,0.3556,0.5556,0.4522,0.4522,0.7333,24
+126,gte,correcta,0.8153,0.8153,0.9167,0.863,0.863,1.0,0.7867,0.7867,0.8667,24
+126,e5,correcta (query: / passage:),0.9035,0.9035,1.0,0.9778,0.9778,1.0,0.8589,0.8589,1.0,24
+126,e5,incorrecta (sin prefijos),0.8743,0.8743,1.0,0.9778,0.9778,1.0,0.8122,0.8122,1.0,24
+508,gte,correcta,0.8514,0.8514,0.9583,0.963,0.963,1.0,0.7844,0.7844,0.9333,24
+508,e5,correcta (query: / passage:),0.9653,0.9653,1.0,0.9444,0.9444,1.0,0.9778,0.9778,1.0,24
+508,e5,incorrecta (sin prefijos),0.9361,0.9361,1.0,0.8889,0.8889,1.0,0.9644,0.9644,1.0,24

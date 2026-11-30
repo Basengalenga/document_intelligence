@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "documento": "attention",
+    "tipo": "corta",
+    "pregunta": "positional encoding"
+  },
+  {
+    "id": 2,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "Why did the authors replace recurrent layers with self-attention?"
+  },
+  {
+    "id": 3,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "How many layers do the encoder and the decoder have?"
+  },
+  {
+    "id": 4,
+    "documento": "attention",
+    "tipo": "corta",
+    "pregunta": "number of attention heads"
+  },
+  {
+    "id": 5,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "Why are the dot products divided by the square root of the key dimension?"
+  },
+  {
+    "id": 6,
+    "documento": "attention",
+    "tipo": "corta",
+    "pregunta": "BLEU score English to German"
+  },
+  {
+    "id": 7,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "How long did training the big model take and on what hardware?"
+  },
+  {
+    "id": 8,
+    "documento": "attention",
+    "tipo": "corta",
+    "pregunta": "label smoothing"
+  },
+  {
+    "id": 9,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "What optimizer and learning rate schedule were used?"
+  },
+  {
+    "id": 10,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "How does the decoder avoid looking at future words?"
+  },
+  {
+    "id": 11,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "Computational cost of self-attention compared to recurrent and convolutional layers"
+  },
+  {
+    "id": 12,
+    "documento": "attention",
+    "tipo": "larga",
+    "pregunta": "Does the model work on tasks other than translation?"
+  },
+  {
+    "id": 13,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "Where does chayote come from originally?"
+  },
+  {
+    "id": 14,
+    "documento": "chayote",
+    "tipo": "corta",
+    "pregunta": "chayote vitamin C"
+  },
+  {
+    "id": 15,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "Is chayote good for people with diabetes?"
+  },
+  {
+    "id": 16,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "How does cooking change the phenolic compounds and carotenoids?"
+  },
+  {
+    "id": 17,
+    "documento": "chayote",
+    "tipo": "corta",
+    "pregunta": "ideal growing temperature"
+  },
+  {
+    "id": 18,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "How does the starch in chayote tubers compare to potato?"
+  },
+  {
+    "id": 19,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "Can chayote help lower blood pressure or protect the heart?"
+  },
+  {
+    "id": 20,
+    "documento": "chayote",
+    "tipo": "corta",
+    "pregunta": "antibacterial extracts"
+  },
+  {
+    "id": 21,
+    "documento": "chayote",
+    "tipo": "corta",
+    "pregunta": "fatty acids in chayote"
+  },
+  {
+    "id": 22,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "Which flavonoids are found in the leaves and roots?"
+  },
+  {
+    "id": 23,
+    "documento": "chayote",
+    "tipo": "corta",
+    "pregunta": "chayote in skincare and cosmetics"
+  },
+  {
+    "id": 24,
+    "documento": "chayote",
+    "tipo": "larga",
+    "pregunta": "Does chayote protect the liver?"
+  }
+]

@@ -71,3 +71,22 @@ def embed_e5(texts: list[str], is_query: bool = False) -> list[list[float]]:
     """multilingual-e5-base with its prefixes: "query: " or "passage: "."""
     prefix = "query: " if is_query else "passage: "
     return _encode(MODEL_E5, [prefix + t for t in texts])
+
+
+# Wrong E5 configuration, only for the benchmark (Part 4 asks for at least one
+# as a benchmark row): no prefixes, texts go to the model as they are. It uses
+# the same E5 model as embed_e5, already cached by _model, so nothing extra is
+# loaded; only the prefixes change. The interface,
+# the API and the worker never call this, and the store keeps only the correct
+# embeddings: the benchmark embeds chunks and queries this way on the fly.
+# Each entry: (prefix for queries, prefix for passages/chunks).
+E5_WRONG = {
+    "no_prefix": ("", ""),
+}
+
+
+def embed_e5_wrong(texts: list[str], config: str, is_query: bool = False) -> list[list[float]]:
+    """multilingual-e5-base in a wrong configuration ("no_prefix")."""
+    query_prefix, passage_prefix = E5_WRONG[config]
+    prefix = query_prefix if is_query else passage_prefix
+    return _encode(MODEL_E5, [prefix + t for t in texts])
