@@ -1,6 +1,10 @@
 services:
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -10,6 +14,7 @@ services:
   api:
     build: .
     image: queue-demo:latest
+    restart: unless-stopped
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports:
       - "8000:8000"
@@ -28,6 +33,7 @@ services:
   worker:
     build: .
     image: queue-demo:latest
+    restart: unless-stopped
     command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=2
     environment:
       CELERY_BROKER_URL: redis://redis:6379/0
@@ -63,6 +69,18 @@ services:
       postgres:
         condition: service_healthy
 
+  # Provisional UI: http://localhost:8501
+  interfaz:
+    build: ./interfaz_de_document_intelligence
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - output:/data/output:ro
+    depends_on:
+      - api
+
   postgres:
     image: postgres:16
     restart: unless-stopped
@@ -81,12 +99,29 @@ services:
 
   hybrid-ocr:
     build: .
-    command: ["opendataloader-pdf-hybrid", "--port", "5002", "--force-ocr"]
+    image: queue-demo:latest
+    restart: unless-stopped
+    # No --force-ocr: OCR runs only on image regions (scans, photos);
+    # embedded PDF text is used as-is.
+    # --ocr-lang es,en: EasyOCR's latin model (covers English + Spanish
+    # accents/ñ). Documents are mostly English; "en" alone would use the
+    # English-only model, which lost accents and wasn't better in a quick test.
+    command: ["opendataloader-pdf-hybrid", "--port", "5002", "--ocr-lang", "es,en"]
+    environment:
+      # Keep EasyOCR weights inside the cached volume as well.
+      EASYOCR_MODULE_PATH: /home/appuser/.cache/easyocr
+    volumes:
+      # Docling (HuggingFace) + EasyOCR models (~600MB) are downloaded on the
+      # first start; persist them so later starts don't download them again.
+      - models_cache:/home/appuser/.cache
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
       interval: 5s
       timeout: 3s
       retries: 10
+      # First start downloads the models (~1 min or more): failed checks
+      # during this window don't count, so the worker doesn't give up.
+      start_period: 5m
 
 
 
@@ -94,3 +129,5 @@ volumes:
   bucket:
   postgres_data:
   output:
+  redis_data:
+  models_cache:

@@ -5,8 +5,11 @@ from pydantic import BaseModel, Field
 from uuid import uuid4
 
 from app.tasks import celery_app, process_document
+from app.db import init_db, log_event, last_event, stuck_jobs, all_documents
 
 from pathlib import Path
+from glob import glob
+import os
 
 
 class HealthResponse(BaseModel):
@@ -44,6 +47,27 @@ app = FastAPI(title="Open Filint", version="1.0.0")
 
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
+
+@app.on_event("startup")
+def startup() -> None:
+    init_db()
+    # Recovery: re-queue jobs left queued/processing for >15 min (e.g. lost after a crash).
+    for file_id in stuck_jobs(15):
+        requeue_stuck(file_id)
+
+
+def requeue_stuck(file_id: str) -> None:
+    matches = glob(f"app/bucket/{file_id}.*")
+    if not matches:
+        log_event(file_id, "failed", "File missing from bucket, please upload again")
+        return
+    try:
+        process_document.delay(url=matches[0], original_file_name=os.path.basename(matches[0]), file_id=file_id)
+        log_event(file_id, "queued", "Re-queued after restart")
+    except Exception:
+        log_event(file_id, "failed", "Queue unavailable, please retry")
+
+
 @app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     return HealthResponse(status="ok", service="api")
@@ -64,7 +88,7 @@ def create_task(
     if size > MAX_FILE_SIZE:
         raise HTTPException(status_code=413, detail="The file size is over 10 MB, this API just accept files under 10 MB")
     
-    if not file.filename.lower().endswith((".pdf", ".png", ".jpg")):
+    if not file.filename.lower().endswith((".pdf", ".png", ".jpg", ".txt")):
         raise HTTPException(status_code=400, detail="Format not allowed")
 
     file_id = str(uuid4())
@@ -76,7 +100,13 @@ def create_task(
     with open(url, "wb") as f:
         f.write(file.file.read())
 
-    task = process_document.delay(url=url, original_file_name=file.filename, file_id=file_id)
+    log_event(file_id, "queued", f"File received: {file.filename}", original_name=file.filename)
+
+    try:
+        task = process_document.delay(url=url, original_file_name=file.filename, file_id=file_id)
+    except Exception:
+        log_event(file_id, "failed", "Queue unavailable, please retry")
+        raise HTTPException(status_code=503, detail="Queue unavailable, please retry later")
 
     return TaskCreated(task_id=task.id, file_id=file_id, status="queued")
 
@@ -92,6 +122,10 @@ def get_task(task_id: str) -> TaskStatus:
         response.result = {"error": str(result.result)}
     return response
 
+@app.get("/documents")
+def list_documents() -> list[dict]:
+    return all_documents()
+
 @app.get("/results/{file_id}", response_model=Result)
 def get_result(file_id: str):
     if Path(f"app/output/{file_id}.md").is_file():
@@ -99,4 +133,7 @@ def get_result(file_id: str):
             text = file.read()
         return Result(message="Your text is available", result=text, status="Available" )
     else:
-        return Result(message="check if you used a correct file_id, if you did, it should be processing", result="", status="Not available" )
+        event = last_event(file_id)
+        if event is None:
+            return Result(message="check if you used a correct file_id, if you did, it should be processing", result="", status="Not available" )
+        return Result(message=event["message"], result="", status=event["status"])

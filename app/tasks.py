@@ -3,10 +3,13 @@ import time
 from pathlib import Path
 
 from celery import Celery
+from celery.signals import task_prerun, task_success, task_failure
+from celery.exceptions import SoftTimeLimitExceeded
 
 import opendataloader_pdf
 from PIL import Image
 
+from app.db import log_event
 
 
 # Redis plays two roles here:
@@ -18,10 +21,22 @@ celery_app = Celery(
     backend=os.getenv("CELERY_RESULT_BACKEND", "db+postgresql+psycopg2://admin:admin123@postgres:5432/celery"),
 )
 
+celery_app.conf.update(
+    # If the worker process is killed mid-task, the task goes back to the queue instead of being lost.
+    task_reject_on_worker_lost=True,
+    # 10 minutes max per document: raises SoftTimeLimitExceeded inside the task.
+    task_soft_time_limit=600,
+    # Hard backstop: the worker process is killed if the task ignores the soft limit.
+    task_time_limit=660,
+    # Redis redelivers unacked tasks after 15 min instead of 1 h. Must be > task_time_limit.
+    broker_transport_options={"visibility_timeout": 900},
+)
+
 
 @celery_app.task(
     acks_late=True,
     autoretry_for=(Exception,),
+    dont_autoretry_for=(SoftTimeLimitExceeded,),
     retry_backoff=True,
     retry_kwargs={"max_retries": 3},
 )
@@ -29,7 +44,22 @@ def process_document(url: str, original_file_name: str, file_id: str) -> dict:
 
     #############################################################333333
 
-    if url[-3:] == "png" or url[-3:]== "jpg":
+    extension = url[-3:].lower()
+
+    # TXT is already plain text: no OCR needed, just store it as the output.
+    if extension == "txt":
+        with open(url, "rb") as f:
+            text = f.read().decode("utf-8", errors="replace")
+        with open(f"app/output/{file_id}.md", "w", encoding="utf-8") as f:
+            f.write(text)
+        return {
+            "recibido": url,
+            "nombre_original":original_file_name,
+            "file_id":file_id,
+            "recordatorio": "Go to /resutls to get your txt. Use the file_id. NOT THE TASK ID"
+        }
+
+    if extension == "png" or extension == "jpg":
         img_path = url
         pdf_path = f"/tmp/{url.split('/')[-1][:-4]}.pdf"
 
@@ -43,9 +73,11 @@ def process_document(url: str, original_file_name: str, file_id: str) -> dict:
         input_path=[pdf_path],
         output_dir="app/output/",
         format="markdown,json",
-        hybrid="docling-fast",     
-        hybrid_mode="full",        
-        hybrid_url="http://hybrid-ocr:5002"
+        hybrid="docling-fast",
+        # Per-page triage: simple digital pages are parsed locally (no OCR),
+        # scanned/complex pages go to the hybrid backend.
+        hybrid_mode="auto",
+        hybrid_url="http://hybrid-ocr:5002",
     )
 
 
@@ -59,3 +91,20 @@ def process_document(url: str, original_file_name: str, file_id: str) -> dict:
         "file_id":file_id,
         "recordatorio": "Go to /resutls to get your txt. Use the file_id. NOT THE TASK ID"
     }
+
+
+# Document log. Celery signals call these automatically, so process_document stays untouched.
+@task_prerun.connect(sender=process_document)
+def log_processing(kwargs=None, **_):
+    log_event(kwargs["file_id"], "processing", "Worker started processing")
+
+
+@task_success.connect(sender=process_document)
+def log_completed(sender=None, **_):
+    log_event(sender.request.kwargs["file_id"], "completed", "Text extracted")
+
+
+# Fires only when the task fails for good (no retries left).
+@task_failure.connect(sender=process_document)
+def log_failed(kwargs=None, exception=None, **_):
+    log_event(kwargs["file_id"], "failed", f"{type(exception).__name__}: {exception}")
