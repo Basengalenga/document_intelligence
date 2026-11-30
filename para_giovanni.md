@@ -640,3 +640,168 @@ juez sobre los 28 desacuerdos. Fuente: `benchmarks/resultados/reporte.md`.
 | `metricas_por_pregunta.csv` | Recall@5, R_cap@5 y Hit@5 por configuración y pregunta (para la Parte 6) |
 | `tabla.csv` | La tabla del benchmark: una fila por configuración, con las 3 métricas en total, cortas y largas |
 | `reporte.md` | Acuerdo entre jueces (κ), desacuerdos pendientes y la tabla |
+
+---
+
+# Mediciones de la Parte 6
+
+Medido el 2026-11-30 sobre el sistema tal como estaba, sin cambiar nada:
+PostgreSQL 16.16 y pgvector 0.8.7. Embeddings en CPU (el contenedor no ve GPU).
+
+## El corpus actual
+
+**En el registro hay 18 documentos, pero solo 2 tienen chunks y embeddings.**
+
+| Documentos | Estado | Chunks |
+|---|---|---|
+| `attention_is_all_you_need.pdf`, `content.pdf` (chayote) | Indexados | 100 + 205 (126) y 32 + 50 (508) |
+| 14 subidas de prueba del 29–30 de noviembre: `prueba.pdf` ×3, `prueba.txt` ×3, `U1T02.pdf`, `imagen_es.png` ×2, `mixto.pdf`, `escaneo_con_capa.pdf` ×2, `tabla_imagen.png`, `escaneo_malo_rotado.jpg` | "completed / Text extracted" | 0 |
+| `danado.pdf`, `prueba.txt` | "failed" | 0 |
+
+- Los 16 sin chunks se subieron **antes de que existiera el indexado**:
+  probaban la subida, el OCR y docling. Solo se les extrajo el texto, así que
+  **no aparecen en las búsquedas**, aunque la interfaz los marca como
+  "completed".
+- 8 de ellos están desactivados (`prueba.*` y `danado.pdf`).
+- El benchmark y todas las mediciones de abajo son sobre los 2 documentos
+  indexados.
+
+## Cuántos vectores hay y cuánto pesa la tabla
+
+| Tabla | Filas (chunks) | Vectores | Heap | TOAST | Índices | Total |
+|---|---|---|---|---|---|---|
+| `chunks_128` (126) | 305 | 915 (SimCSE 768 + gte 1024 + E5 768 por fila) | 184 kB | 3,712 kB | 56 kB | **4,072 kB** |
+| `chunks_508` | 82 | 164 (gte 1024 + E5 768 por fila) | 128 kB | 696 kB | 32 kB | **936 kB** |
+| **Store completo** | **387** | **1,079** | | | | **~5.0 MB** |
+| `document_state` | 9 | — | | | | 32 kB |
+| `document_log` | — | — | | | | 80 kB |
+
+- **Tamaño medido de cada vector** (`pg_column_size`): 3,076 bytes para 768
+  dimensiones y 4,100 bytes para 1024. Es `vector` = float32, 4 bytes por
+  dimensión más un encabezado.
+  - El comentario de `app/db.py` dice 4·n + 8 (3,080 y 4,104). La medición da
+    4 bytes menos.
+- **Por fila:** `chunks_128` guarda 10,252 bytes de vectores y en promedio 357
+  bytes de texto. `chunks_508` guarda 7,176 bytes de vectores y 1,336 de texto.
+  **Los vectores pesan mucho más que el texto.**
+- **Casi todo el peso está en TOAST** (91 % de `chunks_128`). El tipo `vector`
+  tiene almacenamiento `EXTERNAL` (`typstorage = 'e'`): como una fila con 3
+  vectores no cabe en una página normal, los vectores se guardan aparte, sin
+  comprimir.
+- No hay índice vectorial. Los índices que hay son la llave primaria y
+  `UNIQUE (file_id, position)`.
+
+## Cuánto cuesta una consulta exacta
+
+**Tiempo de la consulta SQL** (`EXPLAIN ANALYZE`, mediana de 30 corridas, k=5):
+
+| Chunking + modelo | Filas recorridas | Con filtro de activos | Sin filtro | Buffers leídos |
+|---|---|---|---|---|
+| 126 + SimCSE | 305 | 1.94 ms | 1.87 ms | 1,854 |
+| 126 + gte | 305 | 2.13 ms | 2.02 ms | 1,854 |
+| 126 + E5 | 305 | 1.96 ms | 1.90 ms | 1,854 |
+| 508 + gte | 82 | 0.62 ms | 0.56 ms | 555 |
+| 508 + E5 | 82 | 0.56 ms | 0.52 ms | 513 |
+
+**Tiempo completo de `GET /search`** (embeber la pregunta + consulta SQL +
+HTTP), mediana de 10, ya con los modelos cargados:
+
+| Chunking + modelo | Tiempo |
+|---|---|
+| 126 + SimCSE | 73 ms |
+| 126 + E5 | 75 ms |
+| 508 + E5 | 79 ms |
+| 508 + gte | 192 ms |
+| 126 + gte | 207 ms |
+
+- **Embeber la pregunta cuesta mucho más que buscar.** La consulta SQL tarda
+  0.5–2 ms; el resto (70–200 ms) es el modelo en CPU. gte-large es el más
+  lento.
+- Como vector de consulta se usó uno ya guardado en la base. En una búsqueda
+  exacta el valor no cambia el costo: siempre se calcula la distancia contra
+  todos los chunks.
+
+## EXPLAIN: consulta normal contra la misma con filtro de activos
+
+Plan de `chunks_128` + gte. Se usó una consulta preparada para que el plan
+muestre `$1` en vez del vector de 1,024 números.
+
+**Con el filtro (lo que hace `GET /search` normalmente):**
+
+```text
+ Limit  (actual time=3.318..3.320 rows=5 loops=1)
+   Buffers: shared hit=1854
+   ->  Sort  (actual time=3.317..3.319 rows=5 loops=1)
+         Sort Key: ((c.emb_gte <=> $1))
+         Sort Method: top-N heapsort  Memory: 29kB
+         ->  Hash Left Join  (actual time=0.076..3.128 rows=305 loops=1)
+               Hash Cond: (c.file_id = s.file_id)
+               Filter: COALESCE(s.active, true)
+               ->  Seq Scan on chunks_128 c  (actual time=0.008..0.073 rows=305 loops=1)
+               ->  Hash  (actual time=0.014..0.015 rows=9 loops=1)
+                     ->  Seq Scan on document_state s  (actual time=0.005..0.007 rows=9 loops=1)
+ Planning Time: 0.303 ms
+ Execution Time: 3.355 ms
+```
+
+**Sin el filtro (`solo_activos=False`):**
+
+```text
+ Limit  (actual time=3.607..3.609 rows=5 loops=1)
+   Buffers: shared hit=1853
+   ->  Sort  (actual time=3.606..3.607 rows=5 loops=1)
+         Sort Key: ((c.emb_gte <=> $1))
+         Sort Method: top-N heapsort  Memory: 29kB
+         ->  Seq Scan on chunks_128 c  (actual time=0.038..3.392 rows=305 loops=1)
+ Planning Time: 0.298 ms
+ Execution Time: 3.632 ms
+```
+
+(Estos dos son corridas sueltas. Los tiempos de la tabla de arriba son
+medianas.)
+
+- **Los dos recorren todas las filas** (`Seq Scan`, 305) y ordenan por
+  distancia con un top-N heapsort. Es una búsqueda exacta.
+- **Con el filtro**, Postgres agrega un `Hash Left Join` con `document_state`
+  (9 filas) y descarta los chunks de documentos desactivados.
+- **Sin el filtro, Postgres quita el join por completo.** `document_state.file_id`
+  es llave primaria y la consulta no usa ninguna de sus columnas, así que el
+  join no puede cambiar el resultado.
+- **El filtro cuesta casi nada:** +0.04 a +0.11 ms en las medianas, porque
+  `document_state` es diminuta. Casi todo el tiempo se va en leer los vectores
+  de TOAST y calcular la distancia.
+
+## Costo de cada operación del ciclo de vida
+
+Las operaciones de la base se midieron con `EXPLAIN ANALYZE` dentro de una
+transacción con `ROLLBACK`: es el costo real y no cambió nada. Se comprobó
+después que el documento seguía igual. Documento de prueba:
+`attention_is_all_you_need.pdf` (100 + 32 chunks).
+
+| Operación | Qué hace (`app/db.py`, `app/tasks.py`) | Costo medido |
+|---|---|---|
+| **Subir** | Encolar → el worker extrae el texto (docling/OCR) → chunking → embeber con los 3 modelos → guardar | Attention: **309 s** (extracción 97 s, chunking 1.4 s, embeddings 210 s, guardar 0.4 s). Chayote: **586 s** (187 s, 6.7 s, 391 s, 0.8 s). Sale de los tiempos de `document_log` |
+| **Desactivar** | Un `INSERT … ON CONFLICT DO UPDATE` en `document_state` (`active = false`). No toca chunks ni embeddings | **0.04–0.11 ms** |
+| **Reactivar** | La misma consulta con `active = true`. **No reprocesa nada** | **0.04–0.11 ms** |
+| **Borrar** | 4 `DELETE` en una transacción (`chunks_128`, `chunks_508`, `document_state`, `document_log`) y borrar sus archivos del disco | **~3.9 ms** en la base: `chunks_128` 3.3 ms (seq scan, 100 filas), `chunks_508` 0.5 ms (índice `file_id, position`, 32 filas), `document_state` 0.02 ms y `document_log` 0.07 ms. Borrar los archivos no se midió |
+
+- **Subir es, por mucho, lo más caro.** Embeber en CPU es la etapa más larga
+  y crece con el número de chunks. El de Attention puede incluir la carga de
+  los modelos, porque fue el primero que indexó el worker.
+- **Desactivar y reactivar cuestan lo mismo y son instantáneos**: solo cambian
+  una bandera.
+- **Borrar** crece con el número de chunks del documento. `chunks_128` se
+  recorre completa porque Postgres prefirió un seq scan para borrar 100 de 305
+  filas.
+
+## Cómo crece (para la discusión del reporte)
+
+- La búsqueda es exacta: cada consulta recorre **todos** los chunks
+  (`Seq Scan`), así que su costo crece en proporción al número de chunks del
+  store. Con 2 documentos son ~2 ms; con muchos más documentos crecería en esa
+  proporción.
+- El tamaño también crece en proporción: ~10 kB de vectores por chunk de 126
+  y ~7 kB por chunk de 508.
+- Para corpus grandes, pgvector ofrece índices aproximados (HNSW e IVFFlat),
+  que cambian búsqueda exacta por velocidad. Hoy no se usan porque el corpus es
+  pequeño (decisión documentada en `app/db.py`).
