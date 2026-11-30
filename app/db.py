@@ -25,6 +25,37 @@ def init_db() -> None:
                 updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
             )
         """))
+        # Chunk store: one table per chunking, one column per model. Each chunking
+        # gives different texts, so they can't share rows. vector(n) = float32,
+        # 4*n + 8 bytes per value: 768 -> 3080 B, 1024 -> 4104 B.
+        # No vector index: search is exact (seq scan); the corpus is small.
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS chunks_128 (
+                id            BIGSERIAL PRIMARY KEY,
+                file_id       TEXT NOT NULL,
+                original_name TEXT,
+                position      INT NOT NULL,
+                headings      TEXT[] NOT NULL DEFAULT '{}',
+                text          TEXT NOT NULL,
+                emb_simcse    vector(768) NOT NULL,
+                emb_gte       vector(1024) NOT NULL,
+                emb_e5        vector(768) NOT NULL,
+                UNIQUE (file_id, position)
+            )
+        """))
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS chunks_508 (
+                id            BIGSERIAL PRIMARY KEY,
+                file_id       TEXT NOT NULL,
+                original_name TEXT,
+                position      INT NOT NULL,
+                headings      TEXT[] NOT NULL DEFAULT '{}',
+                text          TEXT NOT NULL,
+                emb_gte       vector(1024) NOT NULL,
+                emb_e5        vector(768) NOT NULL,
+                UNIQUE (file_id, position)
+            )
+        """))
         conn.execute(text("""
             CREATE TABLE IF NOT EXISTS document_log (
                 id         SERIAL PRIMARY KEY,
@@ -58,6 +89,18 @@ def log_event(file_id: str, status: str, message: str = "", original_name: str |
             """),
             {"f": file_id, "s": status, "m": message, "n": original_name},
         )
+
+
+def original_name(file_id: str) -> str | None:
+    """Filename given at upload (stored on the document's first "queued" row)."""
+    with engine.connect() as conn:
+        return conn.execute(
+            text("""
+                SELECT original_name FROM document_log
+                WHERE file_id = :f AND original_name IS NOT NULL ORDER BY id LIMIT 1
+            """),
+            {"f": file_id},
+        ).scalar()
 
 
 def last_event(file_id: str) -> dict | None:
@@ -118,6 +161,53 @@ def set_active(file_id: str, active: bool) -> None:
             """),
             {"f": file_id, "a": active},
         )
+
+
+# pgvector's text format: '[0.1,0.2,...]', cast to vector in SQL.
+def _vec(embedding: list[float]) -> str:
+    return "[" + ",".join(map(str, embedding)) + "]"
+
+
+def save_chunks(file_id: str, original_name: str, chunks_128: list[dict], chunks_508: list[dict]) -> None:
+    """Replace a document's chunks in both tables, in one transaction.
+
+    Each chunk dict carries the chunking fields plus its embeddings
+    (emb_simcse/emb_gte/emb_e5). Old rows are deleted first, so a Celery
+    retry doesn't duplicate chunks.
+    """
+    with engine.begin() as conn:
+        conn.execute(text("DELETE FROM chunks_128 WHERE file_id = :f"), {"f": file_id})
+        conn.execute(text("DELETE FROM chunks_508 WHERE file_id = :f"), {"f": file_id})
+        if chunks_128:
+            conn.execute(
+                text("""
+                    INSERT INTO chunks_128 (file_id, original_name, position, headings, text,
+                                            emb_simcse, emb_gte, emb_e5)
+                    VALUES (:f, :n, :p, :h, :t,
+                            CAST(:s AS vector), CAST(:g AS vector), CAST(:e AS vector))
+                """),
+                [{"f": file_id, "n": original_name, "p": c["position"], "h": c["headings"],
+                  "t": c["text"], "s": _vec(c["emb_simcse"]), "g": _vec(c["emb_gte"]),
+                  "e": _vec(c["emb_e5"])} for c in chunks_128],
+            )
+        if chunks_508:
+            conn.execute(
+                text("""
+                    INSERT INTO chunks_508 (file_id, original_name, position, headings, text,
+                                            emb_gte, emb_e5)
+                    VALUES (:f, :n, :p, :h, :t, CAST(:g AS vector), CAST(:e AS vector))
+                """),
+                [{"f": file_id, "n": original_name, "p": c["position"], "h": c["headings"],
+                  "t": c["text"], "g": _vec(c["emb_gte"]), "e": _vec(c["emb_e5"])}
+                 for c in chunks_508],
+            )
+
+
+def delete_document(file_id: str) -> None:
+    """Remove a document's chunks (and their embeddings), state and log, in one transaction."""
+    with engine.begin() as conn:
+        for table in ("chunks_128", "chunks_508", "document_state", "document_log"):
+            conn.execute(text(f"DELETE FROM {table} WHERE file_id = :f"), {"f": file_id})
 
 
 def is_active(file_id: str) -> bool:

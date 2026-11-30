@@ -9,7 +9,9 @@ from celery.exceptions import SoftTimeLimitExceeded
 import opendataloader_pdf
 from PIL import Image
 
-from app.db import log_event
+from app.chunking import chunking_128_tokens, chunking_508_tokens
+from app.db import log_event, original_name, save_chunks
+from app.vectorizer import embed_e5, embed_gte, embed_simcse
 
 
 # Redis plays two roles here:
@@ -56,7 +58,8 @@ def process_document(url: str, original_file_name: str, file_id: str) -> dict:
             "recibido": url,
             "nombre_original":original_file_name,
             "file_id":file_id,
-            "recordatorio": "Go to /resutls to get your txt. Use the file_id. NOT THE TASK ID"
+            "recordatorio": "Go to /resutls to get your txt. Use the file_id. NOT THE TASK ID",
+            **index_document(file_id, original_file_name),
         }
 
     if extension == "png" or extension == "jpg":
@@ -89,8 +92,37 @@ def process_document(url: str, original_file_name: str, file_id: str) -> dict:
         "recibido": url,
         "nombre_original":original_file_name,
         "file_id":file_id,
-        "recordatorio": "Go to /resutls to get your txt. Use the file_id. NOT THE TASK ID"
+        "recordatorio": "Go to /resutls to get your txt. Use the file_id. NOT THE TASK ID",
+        **index_document(file_id, original_file_name),
     }
+
+
+def index_document(file_id: str, original_file_name: str) -> dict:
+    """Markdown -> chunks (both chunkings) -> embeddings -> chunk tables.
+
+    Each stage is logged as "processing" with its own message, so the UI shows
+    where the document is and crash recovery (stuck_jobs) still sees it as in progress.
+    """
+    with open(f"app/output/{file_id}.md", "r", encoding="utf-8") as f:
+        markdown = f.read()
+    # Re-queued jobs only know the bucket filename; the upload name is in the log.
+    name = original_name(file_id) or original_file_name
+
+    log_event(file_id, "processing", "Text extracted, chunking")
+    chunks_128 = chunking_128_tokens(markdown)
+    chunks_508 = chunking_508_tokens(markdown)
+
+    log_event(file_id, "processing", f"Embedding {len(chunks_128)} + {len(chunks_508)} chunks")
+    texts_128 = [c["text"] for c in chunks_128]
+    texts_508 = [c["text"] for c in chunks_508]
+    for chunk, s, g, e in zip(chunks_128, embed_simcse(texts_128), embed_gte(texts_128), embed_e5(texts_128)):
+        chunk.update(emb_simcse=s, emb_gte=g, emb_e5=e)
+    for chunk, g, e in zip(chunks_508, embed_gte(texts_508), embed_e5(texts_508)):
+        chunk.update(emb_gte=g, emb_e5=e)
+
+    log_event(file_id, "processing", "Saving chunks")
+    save_chunks(file_id, name, chunks_128, chunks_508)
+    return {"chunks_128": len(chunks_128), "chunks_508": len(chunks_508)}
 
 
 # Document log. Celery signals call these automatically, so process_document stays untouched.
@@ -100,8 +132,11 @@ def log_processing(kwargs=None, **_):
 
 
 @task_success.connect(sender=process_document)
-def log_completed(sender=None, **_):
-    log_event(sender.request.kwargs["file_id"], "completed", "Text extracted")
+def log_completed(sender=None, result=None, **_):
+    log_event(
+        sender.request.kwargs["file_id"], "completed",
+        f"Indexed: {result['chunks_128']} chunks (128) + {result['chunks_508']} chunks (508)",
+    )
 
 
 # Fires only when the task fails for good (no retries left).

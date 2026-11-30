@@ -1,13 +1,15 @@
 from celery.result import AsyncResult
-from fastapi import FastAPI, File, UploadFile, Form, HTTPException
+from fastapi import FastAPI, File, UploadFile, Form, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from uuid import uuid4
 
 from app.tasks import celery_app, process_document
-from app.db import init_db, log_event, last_event, stuck_jobs, all_documents
+from app.db import init_db, log_event, last_event, stuck_jobs, all_documents, set_active, delete_document
+from app.consultas import COMBINACIONES, consultar
 
 from pathlib import Path
+import shutil
 from glob import glob
 import os
 
@@ -125,6 +127,54 @@ def get_task(task_id: str) -> TaskStatus:
 @app.get("/documents")
 def list_documents() -> list[dict]:
     return all_documents()
+
+def require_document(file_id: str) -> dict:
+    event = last_event(file_id)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return event
+
+
+# Lifecycle: only flips document_state.active. Chunks and embeddings stay, so
+# reactivating needs no reprocessing; /search hides inactive documents.
+@app.post("/documents/{file_id}/deactivate")
+def deactivate(file_id: str) -> dict:
+    require_document(file_id)
+    set_active(file_id, False)
+    return {"file_id": file_id, "active": False}
+
+
+@app.post("/documents/{file_id}/activate")
+def activate(file_id: str) -> dict:
+    require_document(file_id)
+    set_active(file_id, True)
+    return {"file_id": file_id, "active": True}
+
+
+@app.delete("/documents/{file_id}")
+def delete(file_id: str) -> dict:
+    event = require_document(file_id)
+    # A running job would insert its chunks after the delete.
+    if event["status"] in ("queued", "processing"):
+        raise HTTPException(status_code=409, detail="Document is still being processed, try again when it finishes")
+    delete_document(file_id)
+    for path in glob(f"app/bucket/{file_id}.*") + glob(f"app/output/{file_id}*"):
+        shutil.rmtree(path) if os.path.isdir(path) else os.remove(path)
+    return {"file_id": file_id, "deleted": True}
+
+
+@app.get("/search")
+def search(
+    q: str = Query(min_length=1, description="Question in natural language"),
+    chunking: str = Query("128", description="Chunk set: 128 or 508"),
+    modelo: str = Query("gte", description="simcse, gte or e5 (simcse only with 128)"),
+    k: int = Query(5, ge=1, le=50, description="How many results to return"),
+    solo_activos: bool = Query(True, description="Hide deactivated documents"),
+) -> list[dict]:
+    if (chunking, modelo) not in COMBINACIONES:
+        valid = ", ".join(f"{c}+{m}" for c, m in COMBINACIONES)
+        raise HTTPException(status_code=422, detail=f"Invalid combination {chunking}+{modelo}. Valid: {valid}")
+    return consultar(q, chunking, modelo, k, solo_activos)
 
 @app.get("/results/{file_id}", response_model=Result)
 def get_result(file_id: str):

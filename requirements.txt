@@ -10,3 +10,6 @@ sqlalchemy>=2.0.0
 opendataloader-pdf[hybrid]
 pysbd==0.3.4
 transformers==5.24.1
+sentence-transformers==6.3.0
+# Already pulled in by docling (CUDA build); pinned so the image doesn't drift.
+torch==2.15.0

@@ -1,7 +1,8 @@
 """Provisional Streamlit UI for Document Intelligence.
 
 - Subir: sends files to the API (POST /tasks).
-- Estado: lists every document and its latest status (GET /documents).
+- Estado: lists every document and its latest status (GET /documents), and
+  activates / deactivates / deletes a document.
 - Resultados: browses the output volume (mounted read-only) and renders the .md files.
 """
 
@@ -20,7 +21,7 @@ OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "/data/output"))
 st.set_page_config(page_title="Document Intelligence", layout="wide")
 st.title("Document Intelligence")
 
-tab_upload, tab_status, tab_results = st.tabs(["Subir", "Estado", "Resultados"])
+tab_upload, tab_status, tab_results, tab_search = st.tabs(["Subir", "Estado", "Resultados", "Buscar"])
 
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
@@ -81,15 +82,46 @@ with tab_status:
             rows,
             use_container_width=True,
             hide_index=True,
-            column_order=["original_name", "status", "message", "created_at", "file_id"],
+            column_order=["original_name", "status", "active", "message", "created_at", "file_id"],
             column_config={
                 "original_name": "Nombre",
+                "active": st.column_config.CheckboxColumn("Activo"),
                 "status": "Estado",
                 "message": "Mensaje",
                 "created_at": st.column_config.DatetimeColumn("Fecha", format="DD/MM/YYYY HH:mm:ss"),
                 "file_id": "file_id",
             },
         )
+
+
+        # Lifecycle actions on one document.
+        st.subheader("Activar / desactivar / borrar")
+        if msg := st.session_state.pop("lifecycle_msg", None):
+            st.success(msg)  # set before the rerun that refreshed the table
+        labels = {d["file_id"]: f"{d.get('original_name') or '?'} ({d['file_id'][:8]}) — "
+                  f"{'activo' if d.get('active', True) else 'inactivo'}" for d in docs}
+        target = st.selectbox("Documento", list(labels), format_func=labels.get, key="lifecycle_doc")
+        col1, col2, col3 = st.columns(3)
+        action = None
+        if col1.button("Activar", use_container_width=True):
+            action = ("post", f"/documents/{target}/activate", "Documento activado")
+        if col2.button("Desactivar", use_container_width=True):
+            action = ("post", f"/documents/{target}/deactivate", "Documento desactivado")
+        confirm = col3.checkbox("Confirmar borrado", key="confirm_delete")
+        if col3.button("Borrar", use_container_width=True, disabled=not confirm):
+            action = ("delete", f"/documents/{target}", "Documento borrado")
+        if action and target:
+            method, path, ok = action
+            try:
+                r = requests.request(method, f"{API_URL}{path}", timeout=30)
+            except requests.RequestException as e:
+                st.error(f"No se pudo contactar la API ({e})")
+            else:
+                if r.ok:
+                    st.session_state["lifecycle_msg"] = ok
+                    st.rerun()
+                else:
+                    st.error(f"Error {r.status_code} — {r.json().get('detail', r.text)}")
 
 
 # ---------------------------------------------------------------- Resultados
@@ -163,3 +195,47 @@ with tab_results:
                 st.image(str(chosen))
             else:
                 st.code(chosen.read_text(encoding="utf-8", errors="replace"))
+
+
+# ---------------------------------------------------------------- Buscar
+MODELOS = {"simcse": "SimCSE (nuestro)", "gte": "gte-large", "e5": "multilingual-e5-base"}
+
+with tab_search:
+    # Outside the form so the model list updates when chunking changes.
+    chunking = st.radio("Chunking", ["128", "508"], horizontal=True, key="search_chunking")
+    opciones = ["simcse", "gte", "e5"] if chunking == "128" else ["gte", "e5"]
+
+    with st.form("search_form"):
+        q = st.text_input("Pregunta")
+        modelo = st.selectbox("Modelo", opciones, format_func=MODELOS.get)
+        k = st.number_input("Resultados (k)", min_value=1, max_value=50, value=5, step=1)
+        buscar = st.form_submit_button("Buscar")
+
+    if buscar:
+        if not q.strip():
+            st.warning("Escribe una pregunta.")
+        else:
+            try:
+                with st.spinner("Buscando… (la primera consulta con cada modelo puede tardar)"):
+                    r = requests.get(
+                        f"{API_URL}/search",
+                        params={"q": q, "chunking": chunking, "modelo": modelo, "k": int(k)},
+                        timeout=120,
+                    )
+            except requests.RequestException as e:
+                st.error(f"No se pudo contactar la API ({e})")
+            else:
+                if r.status_code != 200:
+                    detail = r.json().get("detail", r.text) if r.headers.get("content-type", "").startswith("application/json") else r.text
+                    st.error(f"Error {r.status_code} — {detail}")
+                else:
+                    results = r.json()
+                    if not results:
+                        st.info("No hay resultados.")
+                    for i, res in enumerate(results, start=1):
+                        with st.container(border=True):
+                            st.markdown(f"**#{i} · {res.get('original_name') or res['file_id']}** · chunk {res['position']} · score {res['score']:.3f}")
+                            if res.get("headings"):
+                                st.caption(" > ".join(res["headings"]))
+                            with st.expander("Texto", expanded=i == 1):
+                                st.markdown(res["text"])

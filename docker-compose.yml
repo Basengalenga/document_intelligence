@@ -29,12 +29,15 @@ services:
     volumes:
       - bucket:/app/app/bucket
       - output:/app/app/output
+      # Same Hugging Face cache as the worker: /search embeds queries with the same models.
+      - models_cache:/home/appuser/.cache
 
   worker:
     build: .
     image: queue-demo:latest
     restart: unless-stopped
-    command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=2
+    # One process: each process loads its own copy of the 3 embedding models (~3 GB).
+    command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=1
     environment:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: db+postgresql+psycopg2://admin:admin123@postgres:5432/celery
@@ -49,7 +52,9 @@ services:
     volumes:
       - bucket:/app/app/bucket
       - output:/app/app/output
-    
+      # Hugging Face cache (embedding models, ~3 GB), shared with hybrid-ocr.
+      - models_cache:/home/appuser/.cache
+
 
   # Optional: docker compose --profile monitoring up
   flower:
