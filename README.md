@@ -104,3 +104,25 @@ so texts can be classified asynchronously in batches:
 3. Add a `POST /tasks/batch` endpoint that accepts a **list** of texts and
    enqueues one task per text (or one task for the whole batch — compare!).
 
+
+## Database image: why `pgvector/pgvector:pg16-trixie`
+
+Postgres runs from `pgvector/pgvector:pg16-trixie` instead of the plain
+`postgres:16` image (and instead of `pgvector/pgvector:pg16`, the tag the
+assignment suggests):
+
+- **pgvector instead of `postgres:16`:** the chunk store needs vector columns.
+  The pgvector image is Postgres 16 with the extension already built in; the
+  API enables it on startup with `CREATE EXTENSION IF NOT EXISTS vector`.
+- **The `-trixie` variant instead of `pg16`:** the stack previously ran on
+  `postgres:16`, which is built on Debian *trixie* (glibc 2.41), while
+  `pgvector/pgvector:pg16` is built on Debian *bookworm* (glibc 2.36). Opening
+  the existing `postgres_data` volume with the bookworm image makes Postgres
+  warn about a *collation version mismatch*: text sort order comes from glibc,
+  so indexes on text columns built under 2.41 may be out of order under 2.36.
+  The `-trixie` variant uses the same glibc as before, so the existing volume
+  opens with no warning and no rebuild.
+
+Tested by creating a database with `postgres:16` and reopening its volume with
+each image: `pg16` printed the collation warning, `pg16-trixie` did not, and
+the data and pgvector (0.8.7) worked in both.

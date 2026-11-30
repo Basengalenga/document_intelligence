@@ -82,7 +82,9 @@ services:
       - api
 
   postgres:
-    image: postgres:16
+    # Postgres 16 + pgvector. The -trixie variant keeps the same Debian/glibc as
+    # the old postgres:16 image, so the existing data volume has no collation mismatch.
+    image: pgvector/pgvector:pg16-trixie
     restart: unless-stopped
     environment:
       POSTGRES_USER: admin
