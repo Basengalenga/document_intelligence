@@ -28,8 +28,6 @@ El código ya está en `app/chunking.py`. Abajo van las decisiones para escribir
 3. Sin traslape en 128: nunca se corta una oración, y en 126 tokens el traslape se comería mucho del chunk.
 4. Traslape de 50 en 508: en nuestro corpus una oración mide ~23 tokens en promedio y 9 de cada 10
    miden ≤ 44, así que 50 tokens ≈ 2 oraciones y es ~10 % del chunk.
-5. Probamos chunks de 32 contra 128 con nuestro modelo (20 preguntas): con 128, Recall@5 0.75 contra 0.50
-   y MRR@10 0.459 contra 0.316. Con la misma cantidad de texto leído, empataron (0.85).
 
 ## Reglas
 

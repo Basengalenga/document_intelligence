@@ -31,7 +31,6 @@ solo existe en la computadora de quien la descargó.
 - **Dónde se aplica:** `app/tasks.py`, función `index_document`.
 - **Cuántos chunks salieron por documento:** `para_giovanni.md`, sección "El corpus actual".
 - ⚠️ **Sin respaldo en el repositorio:**
-  - La prueba de chunks de 32 contra 128 (`para_giovanni.md`, "Razonamiento", punto 5).
   - Las cifras de "~23 tokens por oración" (punto 4) y "~11 % de chunks cortos" ("Costos conocidos").
   - No hay script ni archivo de datos que las produzca. Hay que verificarlas con quien las midió antes de usarlas.
 
