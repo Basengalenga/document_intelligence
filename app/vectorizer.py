@@ -13,12 +13,17 @@ What each model needs, from its sentence-transformers config on the Hub:
     chunks need "passage: " and queries need "query: ".
 
 The worker and the API both import this module: chunks and queries must go
-through the same model. Each model is loaded once per process, on first use.
-Runs on the GPU when the container can see one, otherwise on the CPU.
+through the same model. With INFERENCE_URL set (api and worker in compose),
+_encode sends the texts to the inference service (app/inferencia.py), the only
+process that loads the models; without it, each model is loaded once per
+process, on first use. Runs on the GPU when the container can see one,
+otherwise on the CPU.
 """
 
+import os
 from functools import lru_cache
 
+import httpx
 import torch
 from sentence_transformers import SentenceTransformer
 
@@ -35,6 +40,9 @@ MAX_TOKENS = {MODEL_128: 128, MODEL_GTE: 512, MODEL_E5: 512}
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 BATCH_SIZE = 32
+INFERENCE_URL = os.getenv("INFERENCE_URL")
+# Set on the api: its searches go ahead of the worker's indexing batches.
+INFERENCE_PRIORITY = os.getenv("INFERENCE_PRIORITY") == "1"
 
 
 @lru_cache(maxsize=None)
@@ -51,6 +59,11 @@ def _model(name: str) -> SentenceTransformer:
 def _encode(name: str, texts: list[str]) -> list[list[float]]:
     if not texts:
         return []
+    if INFERENCE_URL:  # api and worker: the service splits the texts into batches
+        r = httpx.post(f"{INFERENCE_URL}/embed", json={"modelo": name, "textos": texts, "prioridad": INFERENCE_PRIORITY},
+                       timeout=httpx.Timeout(None, connect=10))  # no read limit: the Celery time limit bounds a document
+        r.raise_for_status()
+        return r.json()
     vectors = _model(name).encode(
         texts, batch_size=BATCH_SIZE, normalize_embeddings=True, convert_to_numpy=True
     )

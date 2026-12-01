@@ -25,26 +25,31 @@ services:
     environment:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: db+postgresql+psycopg2://admin:admin123@postgres:5432/celery
+      # /search embeds queries through the inference service, ahead of indexing.
+      INFERENCE_URL: http://inferencia:8001
+      INFERENCE_PRIORITY: "1"
     depends_on:
       redis:
         condition: service_healthy
       postgres:
         condition: service_healthy
+      inferencia:
+        condition: service_healthy
     volumes:
       - bucket:/app/app/bucket
       - output:/app/app/output
-      # Same Hugging Face cache as the worker: /search embeds queries with the same models.
       - models_cache:/home/appuser/.cache
 
   worker:
     build: .
     image: queue-demo:latest
     restart: unless-stopped
-    # One process: each process loads its own copy of the 3 embedding models (~3 GB).
-    command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=1
+    # The models live in the inference service, so extra processes cost no model memory.
+    command: celery -A app.tasks.celery_app worker --loglevel=info --concurrency=2
     environment:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: db+postgresql+psycopg2://admin:admin123@postgres:5432/celery
+      INFERENCE_URL: http://inferencia:8001
     depends_on:
       redis:
         condition: service_healthy
@@ -52,12 +57,32 @@ services:
         condition: service_healthy
       hybrid-ocr:
         condition: service_healthy
+      inferencia:
+        condition: service_healthy
 
     volumes:
       - bucket:/app/app/bucket
       - output:/app/app/output
-      # Hugging Face cache (embedding models, ~3 GB), shared with hybrid-ocr.
+      # Hugging Face cache: the worker only reads the chunking tokenizers from it.
       - models_cache:/home/appuser/.cache
+
+  # Embedding models (~3 GB), loaded once; the api and the worker call POST /embed.
+  inferencia:
+    build: .
+    image: queue-demo:latest
+    restart: unless-stopped
+    command: uvicorn app.inferencia:app --host 0.0.0.0 --port 8001
+    volumes:
+      - models_cache:/home/appuser/.cache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      # Healthy only once the three models are loaded. The first start downloads
+      # ~3 GB: failed checks in this window don't count, and the service turns
+      # healthy as soon as it is ready, so a long window costs nothing later.
+      start_period: 30m
 
 
   # Optional: docker compose --profile monitoring up
