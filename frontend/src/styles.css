@@ -1,56 +1,58 @@
-/* Design tokens. Warm, paper-like palette with one clay accent.
-   Dark is the default; [data-theme="light"] on <html> switches. */
+/* Design tokens. UPY palette: the university's purple (#3C0068, sampled
+   from its emblem) as the single accent, on neutrals with a faint violet tint.
+   Dark is the default; [data-theme="light"] on <html> switches. In dark mode
+   the purple is lightened so it stays readable on the dark background. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #262624;
-  --bg-sidebar: #1f1e1d;
-  --bg-raised: #30302e;
-  --bg-hover: #3a3936;
-  --bg-active: #141413;
-  --bg-bubble: #141413;
-  --bg-code: #1a1a18;
-  --border: rgba(222, 220, 209, 0.14);
-  --border-strong: rgba(222, 220, 209, 0.26);
-  --text: #faf9f5;
-  --text-2: #c2c0b6;
-  --text-3: #9c9a92;
-  --accent: #d97757;
-  --accent-hover: #e08a6d;
-  --accent-text: #faf9f5;
-  --accent-soft: rgba(217, 119, 87, 0.16);
+  --bg: #1d1a24;
+  --bg-sidebar: #16141c;
+  --bg-raised: #26222f;
+  --bg-hover: #2f2a3a;
+  --bg-active: #100e15;
+  --bg-bubble: #100e15;
+  --bg-code: #141219;
+  --border: rgba(226, 218, 242, 0.12);
+  --border-strong: rgba(226, 218, 242, 0.24);
+  --text: #f6f4fa;
+  --text-2: #c8c2d6;
+  --text-3: #9e98ad;
+  --accent: #b388e8;
+  --accent-hover: #c4a1ef;
+  --accent-text: #1d1a24;
+  --accent-soft: rgba(179, 136, 232, 0.16);
   --ok: #7fb685;
   --warn: #d6a34b;
   --danger: #e06c5a;
   --danger-soft: rgba(224, 108, 90, 0.14);
-  --shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.35);
-  --shadow-pop: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
+  --shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 0.5rem 2rem rgba(0, 0, 0, 0.55);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #faf9f5;
-  --bg-sidebar: #f5f4ed;
+  --bg: #faf9fc;
+  --bg-sidebar: #f3f1f7;
   --bg-raised: #ffffff;
-  --bg-hover: #f0eee6;
-  --bg-active: #e8e6dc;
-  --bg-bubble: #f0eee6;
-  --bg-code: #f5f4ed;
-  --border: rgba(31, 30, 29, 0.12);
-  --border-strong: rgba(31, 30, 29, 0.24);
-  --text: #141413;
-  --text-2: #3d3d3a;
-  --text-3: #73726c;
-  --accent: #c96442;
-  --accent-hover: #b5573a;
+  --bg-hover: #ece9f2;
+  --bg-active: #e3dfeb;
+  --bg-bubble: #ece9f2;
+  --bg-code: #f3f1f7;
+  --border: rgba(30, 20, 45, 0.12);
+  --border-strong: rgba(30, 20, 45, 0.24);
+  --text: #1a1426;
+  --text-2: #3e3650;
+  --text-3: #6f6880;
+  --accent: #3c0068;
+  --accent-hover: #55168a;
   --accent-text: #ffffff;
-  --accent-soft: rgba(201, 100, 66, 0.12);
+  --accent-soft: rgba(60, 0, 104, 0.1);
   --ok: #3f7d4a;
   --warn: #9a6b12;
   --danger: #b5392a;
   --danger-soft: rgba(181, 57, 42, 0.1);
-  --shadow: 0 0.25rem 1.25rem rgba(31, 30, 29, 0.08);
-  --shadow-pop: 0 0.5rem 2rem rgba(31, 30, 29, 0.16);
+  --shadow: 0 0.25rem 1.25rem rgba(30, 20, 45, 0.08);
+  --shadow-pop: 0 0.5rem 2rem rgba(30, 20, 45, 0.16);
 }
 
 :root {
