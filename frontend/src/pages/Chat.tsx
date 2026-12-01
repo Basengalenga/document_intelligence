@@ -1,6 +1,6 @@
-import { AlertCircle, ArrowUp, Check, ChevronDown, Copy, Info, Menu as MenuIcon, Paperclip, Search } from "lucide-react";
+import { AlertCircle, ArrowUp, Check, ChevronDown, Copy, Info, KeyRound, Menu as MenuIcon, Paperclip, RefreshCw, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, type AgentResult, type AgentSearch, type ChatConfig, type DocumentInfo } from "../api";
+import { api, ApiError, type AgentResult, type AgentSearch, type ChatConfig, type ChatStatus, type DocumentInfo } from "../api";
 import { newId, titleFrom, type Conversation, type Message } from "../chats";
 import { Logo } from "../components/Logo";
 import { Markdown, type Citation } from "../components/Markdown";
@@ -34,6 +34,20 @@ export function Chat(p: Props) {
   const retrieval = chat?.retrieval ?? p.retrieval;
   const busy = chat ? p.pending.has(chat.id) : false;
   const [config, setConfig] = useState<ChatConfig | null>(null);
+  // null = not checked yet, or the API itself is down (the sidebar shows that).
+  const [keyStatus, setKeyStatus] = useState<ChatStatus | null>(null);
+  const [checking, setChecking] = useState(false);
+  const checkKey = () => {
+    setChecking(true);
+    api
+      .chatStatus()
+      .then(setKeyStatus)
+      .catch(() => setKeyStatus(null))
+      .finally(() => setChecking(false));
+  };
+  // Without a usable key the chat can't answer: block sending (but not when
+  // OpenRouter just couldn't be reached to check, which may be temporary).
+  const blocked = keyStatus?.ok === false && keyStatus.reason !== "unreachable";
   const [showConfig, setShowConfig] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   // The answer that just arrived ("<chat id>:<index>") is typed out once.
@@ -48,6 +62,7 @@ export function Chat(p: Props) {
 
   useEffect(() => {
     api.chatConfig().then(setConfig).catch(() => setConfig(null));
+    checkKey();
   }, []);
 
   // A link to a chat that no longer exists goes back to a new chat.
@@ -88,7 +103,8 @@ export function Chat(p: Props) {
       const r = await api.chat(text, history, retrieval.chunking, retrieval.modelo);
       reply = { role: "assistant", content: r.answer, searches: r.searches, retrieval };
     } catch (e) {
-      reply = { role: "assistant", content: (e as Error).message, error: true, retrieval };
+      reply = { role: "assistant", content: friendlyError(e as Error), error: true, retrieval };
+      checkKey(); // a key problem then shows its notice above the input
     }
     p.setPending(id, false);
     // The reply lands right after the question added above.
@@ -99,6 +115,7 @@ export function Chat(p: Props) {
   const composer = (
     <Composer
       busy={busy}
+      blocked={blocked}
       retrieval={retrieval}
       onRetrieval={changeRetrieval}
       onSend={send}
@@ -167,8 +184,9 @@ export function Chat(p: Props) {
             <Logo size={60} motion="reveal" />
             {greeting()}
           </h1>
-          {composer}
-          {ready.length > 0 && (
+          {keyStatus && <KeyNotice status={keyStatus} checking={checking} onRecheck={checkKey} />}
+        {composer}
+          {ready.length > 0 && !blocked && (
             <div className="suggestions">
               {ready.slice(0, 3).map((d) => (
                 <button key={d.file_id} className="chip" onClick={() => send(`What is ${d.original_name} about?`)}>
@@ -216,6 +234,7 @@ export function Chat(p: Props) {
         </div>
       </div>
       <div className="composer-wrap">
+        {keyStatus && <KeyNotice status={keyStatus} checking={checking} onRecheck={checkKey} />}
         {composer}
         <div className="composer-note">Answers come only from your documents. Check the cited chunks.</div>
       </div>
@@ -392,8 +411,9 @@ function Steps({ searches, open }: { searches: AgentSearch[]; open: (r: AgentRes
 }
 
 // ------------------------------------------------------------ input box
-function Composer({ busy, retrieval, onRetrieval, onSend, onUpload, autoFocus }: {
+function Composer({ busy, blocked = false, retrieval, onRetrieval, onSend, onUpload, autoFocus }: {
   busy: boolean;
+  blocked?: boolean;
   retrieval: Retrieval;
   onRetrieval: (r: Retrieval) => void;
   onSend: (text: string) => void;
@@ -413,7 +433,7 @@ function Composer({ busy, retrieval, onRetrieval, onSend, onUpload, autoFocus }:
 
   const submit = () => {
     const t = text.trim();
-    if (!t || busy) return;
+    if (!t || busy || blocked) return;
     onSend(t);
     setText("");
   };
@@ -425,7 +445,8 @@ function Composer({ busy, retrieval, onRetrieval, onSend, onUpload, autoFocus }:
         rows={1}
         value={text}
         autoFocus={autoFocus}
-        placeholder="Ask anything about your documents"
+        placeholder={blocked ? "The chatbot needs a working OpenRouter API key" : "Ask anything about your documents"}
+        disabled={blocked}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -452,10 +473,67 @@ function Composer({ busy, retrieval, onRetrieval, onSend, onUpload, autoFocus }:
         />
         <div className="spacer" />
         <RetrievalPicker value={retrieval} onChange={onRetrieval} />
-        <button className="send" onClick={submit} disabled={!text.trim() || busy} aria-label="Send">
+        <button className="send" onClick={submit} disabled={!text.trim() || busy || blocked} aria-label="Send">
           <ArrowUp size={18} strokeWidth={2.4} />
         </button>
       </div>
     </div>
   );
+}
+
+// ------------------------------------------------------------ API key problems
+const KEY_HELP: Record<string, { title: string; body: string }> = {
+  missing: {
+    title: "The chatbot needs an OpenRouter API key",
+    body: "Copy .env_example to .env, put your key in OPENROUTER_API_KEY, then restart the API.",
+  },
+  invalid: {
+    title: "OpenRouter rejected the API key",
+    body: "Check OPENROUTER_API_KEY in .env (a typo, or a revoked key), then restart the API.",
+  },
+  no_credits: {
+    title: "The OpenRouter key has no credits left",
+    body: "Add credits or raise the key's limit on openrouter.ai, then check again.",
+  },
+  unreachable: {
+    title: "Couldn't reach OpenRouter to check the API key",
+    body: "The chat may still work. If it fails, check this machine's internet connection.",
+  },
+};
+
+/** Shown above the input when GET /chat/status reports a problem. */
+function KeyNotice({ status, checking, onRecheck }: { status: ChatStatus; checking: boolean; onRecheck: () => void }) {
+  if (status.ok) return null;
+  const help = KEY_HELP[status.reason];
+  const needsRestart = status.reason === "missing" || status.reason === "invalid";
+  return (
+    <div className={`key-notice ${status.reason === "unreachable" ? "soft" : ""}`} role="status">
+      <KeyRound size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="kn-title">{help.title}</div>
+        <div className="kn-body">{help.body}</div>
+        {needsRestart && (
+          <code className="kn-cmd">docker compose up -d api</code>
+        )}
+        {needsRestart && <div className="kn-hint">“restart” isn't enough: “up -d” re-reads .env. Search and Documents work without a key.</div>}
+      </div>
+      <button className="btn sm ghost" onClick={onRecheck} disabled={checking}>
+        <RefreshCw size={14} className={checking ? "spin" : ""} /> Check again
+      </button>
+    </div>
+  );
+}
+
+/** Turns the raw /chat errors for key problems into a plain message. */
+function friendlyError(e: Error): string {
+  if (e instanceof ApiError) {
+    if (e.status === 503 && /OPENROUTER_API_KEY/.test(e.message))
+      return "The chatbot has no OpenRouter API key. See the notice above the input for how to add one.";
+    if (e.status === 502 && /\b401\b|User not found|No auth credentials/i.test(e.message))
+      return "OpenRouter rejected the API key. See the notice above the input.";
+    if (e.status === 502 && /\b402\b|credits/i.test(e.message))
+      return "The OpenRouter key has run out of credits.";
+    if (e.status === 0) return "Could not reach the API. Is the stack running (docker compose up -d)?";
+  }
+  return e.message;
 }

@@ -41,6 +41,9 @@ export interface ChatResponse {
   searches: AgentSearch[];
 }
 
+/** GET /chat/status: can the chatbot reach the LLM with the configured key? */
+export type ChatStatus = { ok: true } | { ok: false; reason: "missing" | "invalid" | "no_credits" | "unreachable" };
+
 export interface ChatConfig {
   model: string;
   temperature: number;
@@ -92,6 +95,7 @@ export const api = {
   search: (q: string, chunking: Chunking, modelo: Modelo, k: number) =>
     request<SearchResult[]>(`/search?${new URLSearchParams({ q, chunking, modelo, k: String(k) })}`),
   chatConfig: () => request<ChatConfig>("/chat/config"),
+  chatStatus: () => request<ChatStatus>("/chat/status"),
   chat: (
     message: string,
     history: { role: "user" | "assistant"; content: string }[],

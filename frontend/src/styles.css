@@ -293,6 +293,23 @@ a { color: inherit; }
 }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
+/* API key notice (above the input) */
+.key-notice {
+  max-width: 768px; margin: 0 auto 10px; display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 12px 12px 14px; border-radius: var(--radius);
+  background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); color: var(--text);
+}
+.key-notice > svg { color: var(--danger); }
+.key-notice.soft { background: var(--bg-raised); border-color: var(--border-strong); }
+.key-notice.soft > svg { color: var(--warn); }
+.kn-title { font-weight: 600; font-size: 14px; }
+.kn-body { font-size: 13.5px; color: var(--text-2); margin-top: 2px; }
+.kn-cmd { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 12.5px; padding: 4px 8px; border-radius: 6px; background: var(--bg-code); border: 1px solid var(--border); user-select: all; }
+.kn-hint { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+.spin { animation: spin 1s linear infinite; }
+.welcome .key-notice { width: 100%; }
+.composer textarea:disabled { cursor: not-allowed; }
+
 /* Composer */
 .composer-wrap { padding: 0 24px 20px; flex-shrink: 0; }
 .composer {
