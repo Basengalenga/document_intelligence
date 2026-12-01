@@ -96,7 +96,13 @@ docker compose exec api python -m app.agent 128 gte
 | GET    | `/search`                       | `q`, `chunking` (128/508), `modelo` (simcse/gte/e5), `k` |
 | POST   | `/chat`                         | One chatbot turn: `message`, `history`, `chunking`, `modelo` |
 | GET    | `/chat/config`                  | Agent settings: model, temperature, limits, system prompt |
+| GET    | `/chat/status`                  | Is the OpenRouter key set and accepted? (`ok`, `reason`) |
 | GET    | `/results/{file_id}`            | Extracted Markdown                           |
+
+If the chatbot says the key is missing or rejected, check it with
+`curl localhost:8000/chat/status` (it asks OpenRouter for the key's info and
+uses no credits). After editing `.env`, run `docker compose up -d api`:
+`restart` keeps the old environment.
 
 ## Agent settings
 

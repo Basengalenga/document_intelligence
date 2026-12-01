@@ -9,6 +9,7 @@ from app.db import init_db, log_event, last_event, stuck_jobs, all_documents, se
 from app.consultas import COMBINACIONES, consultar
 from app import agent
 
+import httpx
 import openai
 from typing import Literal
 
@@ -190,6 +191,31 @@ class ChatRequest(BaseModel):
     history: list[ChatTurn] = Field(default_factory=list, description="Previous turns, oldest first")
     chunking: str = Field("128", description="Chunk set: 128 or 508")
     modelo: str = Field("gte", description="simcse, gte or e5 (simcse only with 128)")
+
+
+@app.get("/chat/status")
+def chat_status() -> dict:
+    """Can the chatbot run? Checks OPENROUTER_API_KEY without generating text.
+
+    Asks OpenRouter for the key's own info (GET /api/v1/key: no credits used).
+    Returns {"ok": true} or {"ok": false, "reason": "missing" | "invalid" |
+    "no_credits" | "unreachable"}.
+    """
+    key = os.getenv("OPENROUTER_API_KEY")
+    if not key:
+        return {"ok": False, "reason": "missing"}
+    try:
+        r = httpx.get("https://openrouter.ai/api/v1/key", headers={"Authorization": f"Bearer {key}"}, timeout=10)
+    except httpx.HTTPError:
+        return {"ok": False, "reason": "unreachable"}
+    if r.status_code in (401, 403):
+        return {"ok": False, "reason": "invalid"}
+    if r.status_code != 200:
+        return {"ok": False, "reason": "unreachable"}
+    remaining = (r.json().get("data") or {}).get("limit_remaining")
+    if remaining is not None and remaining <= 0:
+        return {"ok": False, "reason": "no_credits"}
+    return {"ok": True}
 
 
 @app.get("/chat/config")
