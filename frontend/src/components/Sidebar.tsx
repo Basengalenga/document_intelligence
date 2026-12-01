@@ -2,6 +2,7 @@ import { FileStack, Moon, MoreHorizontal, PanelLeft, Pencil, Plus, Search, Sun, 
 import { useState } from "react";
 import type { Conversation } from "../chats";
 import { go, type Route } from "../hooks";
+import { Logo } from "./Logo";
 import { Menu } from "./Menu";
 
 interface Props {
@@ -25,7 +26,10 @@ export function Sidebar(p: Props) {
   return (
     <nav className={`sidebar ${p.collapsed ? "collapsed" : ""}`} aria-label="Main">
       <div className="sidebar-top">
-        {!p.collapsed && <span className="brand">Document Intelligence</span>}
+        <span className="brand-row">
+          <Logo size={22} title="UPY" />
+          <span className="brand">Document Intelligence</span>
+        </span>
         <button className="icon-btn" onClick={p.onToggle} aria-label={p.collapsed ? "Open sidebar" : "Close sidebar"}>
           <PanelLeft size={18} />
         </button>

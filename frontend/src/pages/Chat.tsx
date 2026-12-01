@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowUp, Check, ChevronDown, Copy, Info, Menu as MenuIcon, Paperclip, Search, Sparkle } from "lucide-react";
+import { AlertCircle, ArrowUp, Check, ChevronDown, Copy, Info, Menu as MenuIcon, Paperclip, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, type AgentResult, type AgentSearch, type ChatConfig, type DocumentInfo } from "../api";
 import { newId, titleFrom, type Conversation, type Message } from "../chats";
+import { Logo } from "../components/Logo";
 import { Markdown, type Citation } from "../components/Markdown";
 import { Modal } from "../components/Modal";
 import type { PanelContent } from "../components/Panel";
@@ -163,7 +164,7 @@ export function Chat(p: Props) {
         {header}
         <div className="welcome">
           <h1>
-            <Sparkle size={34} fill="currentColor" strokeWidth={1} />
+            <Logo size={40} motion="draw" />
             {greeting()}
           </h1>
           {composer}
@@ -208,7 +209,7 @@ export function Chat(p: Props) {
           )}
           {busy && (
             <div className="thinking">
-              <Sparkle className="spark" size={20} fill="currentColor" strokeWidth={1} />
+              <Logo size={22} motion="think" />
               <span className="shimmer">Searching the documents…</span>
             </div>
           )}
