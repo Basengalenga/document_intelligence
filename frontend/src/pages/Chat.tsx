@@ -164,7 +164,7 @@ export function Chat(p: Props) {
         {header}
         <div className="welcome">
           <h1>
-            <Logo size={40} motion="draw" />
+            <Logo size={60} />
             {greeting()}
           </h1>
           {composer}
