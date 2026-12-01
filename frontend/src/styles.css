@@ -277,6 +277,8 @@ a { color: inherit; }
 .cite.missing { opacity: 0.6; cursor: default; }
 .cite.missing:hover { border-color: var(--border-strong); }
 .cite .n { color: var(--accent); font-weight: 600; }
+.cite.compact { margin-left: -1px; padding: 3px 6px; }
+.cite.compact + .cite.compact, .cite + .cite.compact { margin-left: -1px; }
 
 /* Thinking indicator */
 .thinking { display: flex; align-items: center; gap: 10px; color: var(--text-3); font-size: 14.5px; margin: 8px 0 24px; }

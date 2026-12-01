@@ -3,11 +3,9 @@ import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { outputUrl } from "../api";
+import { BRACKET, parseCitations, type Citation } from "../citations";
 
-export interface Citation {
-  document: string;
-  chunk: number;
-}
+export type { Citation };
 
 interface Props {
   text: string;
@@ -18,9 +16,6 @@ interface Props {
   };
 }
 
-// The agent cites as [document_name, chunk N] (SYSTEM_PROMPT in app/agent.py).
-const CITE = /\[([^[\]\n]+?),\s*chunk\s+(\d+)\]/g;
-
 /** Relative image paths in extracted Markdown point into the output volume. */
 const resolveSrc = (src?: string) =>
   !src || /^(https?:|data:|\/)/.test(src) ? src : outputUrl(src.replace(/^\.\//, ""));
@@ -29,9 +24,15 @@ export function Markdown({ text, className = "md", citations }: Props) {
   const cites: Citation[] = [];
   let source = text;
   if (citations) {
-    source = text.replace(CITE, (_, doc: string, n: string) => {
-      cites.push({ document: doc.trim(), chunk: Number(n) });
-      return `[cite](cite:${cites.length - 1})`;
+    source = text.replace(BRACKET, (whole, inside: string) => {
+      const found = parseCitations(inside);
+      if (!found) return whole;
+      return found
+        .map((c) => {
+          cites.push(c);
+          return `[cite](cite:${cites.length - 1})`;
+        })
+        .join("");
     });
   }
 

@@ -35,6 +35,15 @@ export function Chat(p: Props) {
   const [config, setConfig] = useState<ChatConfig | null>(null);
   const [showConfig, setShowConfig] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+  // The answer that just arrived ("<chat id>:<index>") is typed out once.
+  const [fresh, setFresh] = useState<string | null>(null);
+  useEffect(() => setFresh(null), [chat?.id]);
+
+  /** While an answer types out, follow it only if the reader is at the bottom. */
+  const follow = () => {
+    const el = scroller.current;
+    if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 160) el.scrollTop = el.scrollHeight;
+  };
 
   useEffect(() => {
     api.chatConfig().then(setConfig).catch(() => setConfig(null));
@@ -81,6 +90,8 @@ export function Chat(p: Props) {
       reply = { role: "assistant", content: (e as Error).message, error: true, retrieval };
     }
     p.setPending(id, false);
+    // The reply lands right after the question added above.
+    if (!reply.error) setFresh(`${id}:${(chat?.messages.length ?? 0) + 1}`);
     p.upsert(id, (c) => c && { ...c, updatedAt: Date.now(), messages: [...c.messages, reply] });
   };
 
@@ -185,7 +196,14 @@ export function Chat(p: Props) {
                 <div className="bubble">{m.content}</div>
               </div>
             ) : (
-              <AssistantTurn key={i} m={m} openPanel={p.openPanel} />
+              <AssistantTurn
+                key={i}
+                m={m}
+                openPanel={p.openPanel}
+                animate={fresh === `${chat.id}:${i}`}
+                onGrow={follow}
+                onDone={() => setFresh(null)}
+              />
             ),
           )}
           {busy && (
@@ -206,8 +224,57 @@ export function Chat(p: Props) {
 }
 
 // ------------------------------------------------------------ one answer
-function AssistantTurn({ m, openPanel }: { m: Message; openPanel: (c: PanelContent) => void }) {
+/** Reveals text gradually, like a streamed answer (the API returns it whole).
+ *  ~400 characters per second, but never longer than 5 s. */
+function useTypewriter(text: string, on: boolean, onGrow: () => void, onDone: () => void) {
+  const [shown, setShown] = useState(on ? 0 : text.length);
+  const grow = useRef(onGrow);
+  const done = useRef(onDone);
+  grow.current = onGrow;
+  done.current = onDone;
+  useEffect(() => {
+    if (!on) {
+      setShown(text.length);
+      return;
+    }
+    const perMs = Math.max(0.4, text.length / 5000);
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const n = Math.min(text.length, Math.round((now - start) * perMs));
+      setShown(n);
+      grow.current();
+      if (n < text.length) frame = requestAnimationFrame(tick);
+      else done.current();
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [text, on]);
+
+  if (shown >= text.length) return { text, typing: false };
+  // Cut at a word boundary, and before a citation or formula that isn't complete yet.
+  let cut = text.slice(0, shown);
+  const space = cut.lastIndexOf(" ");
+  if (space > 0) cut = cut.slice(0, space);
+  const open = cut.lastIndexOf("[");
+  if (open > cut.lastIndexOf("]")) cut = cut.slice(0, open);
+  if ((cut.match(/\$/g)?.length ?? 0) % 2 === 1) cut = cut.slice(0, cut.lastIndexOf("$"));
+  return { text: cut, typing: true };
+}
+
+/** Lenient match between a citation and a search result: the model sometimes
+ *  changes case, spaces or drops the extension of a document name. */
+const norm = (s: string) => s.toLowerCase().replace(/\.[a-z0-9]{2,4}$/, "").replace(/[\s_\-]+/g, "");
+
+function AssistantTurn({ m, openPanel, animate = false, onGrow = () => {}, onDone = () => {} }: {
+  m: Message;
+  openPanel: (c: PanelContent) => void;
+  animate?: boolean;
+  onGrow?: () => void;
+  onDone?: () => void;
+}) {
   const [copied, setCopied] = useState(false);
+  const typed = useTypewriter(m.error ? "" : m.content, animate && !m.error, onGrow, onDone);
   if (m.error) {
     return (
       <div className="turn-assistant">
@@ -225,6 +292,10 @@ function AssistantTurn({ m, openPanel }: { m: Message; openPanel: (c: PanelConte
       const r = s.results.find((r) => r.document === c.document && r.chunk === c.chunk);
       if (r) return { r, s };
     }
+    for (const s of searches) {
+      const r = s.results.find((r) => norm(r.document) === norm(c.document) && r.chunk === c.chunk);
+      if (r) return { r, s };
+    }
   };
   const open = (r: AgentResult, s: AgentSearch) =>
     openPanel({ kind: "chunk", document: r.document, chunk: r.chunk, score: r.score, text: r.text, query: s.query });
@@ -234,25 +305,25 @@ function AssistantTurn({ m, openPanel }: { m: Message; openPanel: (c: PanelConte
       {searches.length > 0 && <Steps searches={searches} open={open} />}
       <Markdown
         className="md answer"
-        text={m.content}
+        text={typed.text}
         citations={{
           render: (c, key) => {
             const hit = find(c);
             return (
               <button
                 key={key}
-                className={`cite ${hit ? "" : "missing"}`}
+                className={`cite ${hit ? "" : "missing"} ${c.compact ? "compact" : ""}`}
                 title={hit ? `${c.document} · chunk ${c.chunk}` : `${c.document} · chunk ${c.chunk} (not in this turn's results)`}
                 onClick={() => hit && open(hit.r, hit.s)}
               >
-                <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{c.document}</span>
+                {!c.compact && <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{c.document}</span>}
                 <span className="n">{c.chunk}</span>
               </button>
             );
           },
         }}
       />
-      <div className="answer-actions">
+      <div className="answer-actions" style={typed.typing ? { visibility: "hidden" } : undefined}>
         <button
           className="icon-btn sm"
           title="Copy"
