@@ -93,6 +93,7 @@ def search_tool(query: str, chunking: str, modelo: str) -> list[dict]:
     return [
         {
             "document": r["original_name"] or r["file_id"],
+            "file_id": r["file_id"],  # for the interface only, not sent to the model
             "chunk": r["position"],
             "score": round(r["score"], 3),
             "text": r["text"],
@@ -143,7 +144,7 @@ def chat(message: str, history: list[dict], chunking: str = "128", modelo: str =
                     query = json.loads(call.function.arguments)["query"]
                     results = search_tool(query, chunking, modelo)
                     searches.append({"query": query, "results": results})
-                    content = results
+                    content = [{k: v for k, v in r.items() if k != "file_id"} for r in results]
                 except (json.JSONDecodeError, KeyError, TypeError) as e:
                     content = {"error": f"Invalid arguments: {e}"}
                 except httpx.HTTPError as e:
