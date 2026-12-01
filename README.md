@@ -7,15 +7,20 @@ agent that searches the documents and cites its sources.
 
 ```
  Streamlit (:8501) ──▶ FastAPI (:8000) ──▶ Redis ──▶ Celery worker ──▶ Postgres + pgvector
-                          │  ▲                       (parse → chunk → embed)
-                          ▼  │ GET /search
-                     agent (/chat) ──▶ OpenRouter (LLM)
+                        │   │  ▲                    (parse → chunk)
+                        │   ▼  │ GET /search               │
+                        │  agent (/chat) ──▶ OpenRouter    │
+                        │                                  │
+                        │ POST /embed          POST /embed │
+                        └──────────▶ inferencia ◀──────────┘
+                              (embedding models, loaded once)
 ```
 
 | Service      | What it does                                                    |
 | ------------ | --------------------------------------------------------------- |
 | `api`        | FastAPI: uploads, document lifecycle, search, chatbot           |
-| `worker`     | Celery: parses, chunks and embeds documents                     |
+| `worker`     | Celery: parses and chunks documents, embeds them via `inferencia` |
+| `inferencia` | Embedding models, loaded once; embeds for the api and the worker |
 | `hybrid-ocr` | OCR server used by the worker for scans and images              |
 | `postgres`   | pgvector store (chunks + embeddings) and document registry      |
 | `redis`      | Task queue                                                      |
@@ -82,6 +87,27 @@ docker compose exec api python -m app.agent 128 gte
 Model `qwen/qwen3.7-flash` (OpenRouter), temperature 0, at most 5 searches per
 question, 5 results per search. The system prompt is in `app/agent.py` and in
 `GET /chat/config`. The search tool calls `GET /search`.
+
+## Inference service
+
+The three embedding models (~3 GB) live only in the `inferencia` service
+(`app/inferencia.py`). The api (search queries) and the worker (chunks) call
+its `POST /embed` through `app/vectorizer.py` (`INFERENCE_URL`), so the models
+are in memory once instead of once per process, and the worker can run more
+than one process (`--concurrency=2`).
+
+- The models load when the service starts; the api and the worker start once
+  it is healthy. The first start downloads them, so its healthcheck allows up
+  to 30 minutes.
+- Texts are embedded one batch at a time: 1 text per batch on the CPU (batch
+  size barely changes CPU speed) and 32 on a CUDA GPU.
+- Between batches, the api's searches (`INFERENCE_PRIORITY`) go ahead of the
+  worker's indexing, so a search during indexing waits at most one batch.
+  Measured on a 4-core CPU while indexing a 61 + 17 chunk document: searches
+  took a median of 0.36 s (at most 2.5 s), instead of 3 to 42 s without
+  priority.
+- Without `INFERENCE_URL` (e.g. the benchmark run outside compose),
+  `vectorizer.py` loads the models in its own process, as before.
 
 ## Database image: why `pgvector/pgvector:pg16-trixie`
 
