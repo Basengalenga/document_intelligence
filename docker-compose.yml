@@ -103,13 +103,12 @@ services:
       postgres:
         condition: service_healthy
 
-  # Provisional UI: http://localhost:8501
+  # UI: http://localhost:8501 (React, served by nginx; /api goes to the api service).
   interfaz:
-    build: ./interfaz_de_document_intelligence
+    build: ./frontend
+    restart: unless-stopped
     ports:
       - "8501:8501"
-    environment:
-      API_URL: http://api:8000
     volumes:
       - output:/data/output:ro
     depends_on:

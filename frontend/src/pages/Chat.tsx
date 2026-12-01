@@ -1,0 +1,378 @@
+import { AlertCircle, ArrowUp, Check, ChevronDown, Copy, Info, Menu as MenuIcon, Paperclip, Search, Sparkle } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { api, type AgentResult, type AgentSearch, type ChatConfig, type DocumentInfo } from "../api";
+import { newId, titleFrom, type Conversation, type Message } from "../chats";
+import { Markdown, type Citation } from "../components/Markdown";
+import { Modal } from "../components/Modal";
+import type { PanelContent } from "../components/Panel";
+import { RetrievalPicker } from "../components/RetrievalPicker";
+import { go } from "../hooks";
+import { retrievalLabel, type Retrieval } from "../retrieval";
+
+interface Props {
+  chat: Conversation | undefined;
+  routeId?: string;
+  retrieval: Retrieval; // default for new chats (last used)
+  setRetrieval: (r: Retrieval) => void;
+  upsert: (id: string, fn: (c: Conversation | undefined) => Conversation | undefined) => void;
+  pending: Set<string>;
+  setPending: (id: string, on: boolean) => void;
+  docs: DocumentInfo[] | null;
+  openPanel: (c: PanelContent) => void;
+  onUpload: (files: File[]) => void;
+  onMenu: () => void;
+}
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 5 ? "Working late" : h < 12 ? "Good morning" : h < 19 ? "Good afternoon" : "Good evening";
+}
+
+export function Chat(p: Props) {
+  const { chat } = p;
+  const retrieval = chat?.retrieval ?? p.retrieval;
+  const busy = chat ? p.pending.has(chat.id) : false;
+  const [config, setConfig] = useState<ChatConfig | null>(null);
+  const [showConfig, setShowConfig] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    api.chatConfig().then(setConfig).catch(() => setConfig(null));
+  }, []);
+
+  // A link to a chat that no longer exists goes back to a new chat.
+  useEffect(() => {
+    if (p.routeId && !chat) go("/");
+  }, [p.routeId, chat]);
+
+  // Keep the newest message in view.
+  const count = chat?.messages.length ?? 0;
+  useLayoutEffect(() => {
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: count > 0 ? "smooth" : "auto" });
+  }, [count, busy, chat?.id]);
+
+  const changeRetrieval = (r: Retrieval) => {
+    p.setRetrieval(r);
+    if (chat) p.upsert(chat.id, (c) => c && { ...c, retrieval: r });
+  };
+
+  const send = async (text: string) => {
+    const id = chat?.id ?? newId();
+    const history = (chat?.messages ?? [])
+      .filter((m) => !m.error)
+      .map((m) => ({ role: m.role, content: m.content }));
+    const now = Date.now();
+    p.upsert(id, (c) => ({
+      id,
+      title: c?.title ?? titleFrom(text),
+      createdAt: c?.createdAt ?? now,
+      updatedAt: now,
+      retrieval,
+      messages: [...(c?.messages ?? []), { role: "user", content: text }],
+    }));
+    if (!chat) go(`/chat/${id}`);
+
+    p.setPending(id, true);
+    let reply: Message;
+    try {
+      const r = await api.chat(text, history, retrieval.chunking, retrieval.modelo);
+      reply = { role: "assistant", content: r.answer, searches: r.searches, retrieval };
+    } catch (e) {
+      reply = { role: "assistant", content: (e as Error).message, error: true, retrieval };
+    }
+    p.setPending(id, false);
+    p.upsert(id, (c) => c && { ...c, updatedAt: Date.now(), messages: [...c.messages, reply] });
+  };
+
+  const composer = (
+    <Composer
+      busy={busy}
+      retrieval={retrieval}
+      onRetrieval={changeRetrieval}
+      onSend={send}
+      onUpload={p.onUpload}
+      autoFocus
+      key={chat?.id ?? "new"}
+    />
+  );
+
+  const header = (
+    <header className="chat-header">
+      <button className="icon-btn mobile-only" onClick={p.onMenu} aria-label="Open sidebar">
+        <MenuIcon size={18} />
+      </button>
+      <div className="title">{chat?.title ?? ""}</div>
+      <button className="icon-btn" onClick={() => setShowConfig(true)} title="Agent settings" aria-label="Agent settings">
+        <Info size={18} />
+      </button>
+    </header>
+  );
+
+  const configModal = showConfig && (
+    <Modal wide onClose={() => setShowConfig(false)}>
+      <h2>Agent settings</h2>
+      {config ? (
+        <>
+          <dl className="kv" style={{ fontSize: 14 }}>
+            <dt>LLM</dt>
+            <dd>
+              <code className="inline">{config.model}</code>
+            </dd>
+            <dt>Temperature</dt>
+            <dd>{config.temperature}</dd>
+            <dt>Searches</dt>
+            <dd>
+              up to {config.max_tool_calls} per question, {config.k} results each
+            </dd>
+            <dt>Retrieval</dt>
+            <dd>{retrievalLabel(retrieval)}</dd>
+          </dl>
+          <div className="menu-label" style={{ padding: "0 0 6px" }}>
+            System prompt
+          </div>
+          <pre className="raw" style={{ background: "var(--bg-code)", border: "1px solid var(--border)", borderRadius: 8, padding: 12, overflow: "auto" }}>
+            {config.system_prompt}
+          </pre>
+        </>
+      ) : (
+        <p>Could not load the agent settings from the API.</p>
+      )}
+      <div className="modal-actions" style={{ marginTop: 16 }}>
+        <button className="btn" onClick={() => setShowConfig(false)}>
+          Close
+        </button>
+      </div>
+    </Modal>
+  );
+
+  if (!chat) {
+    const ready = (p.docs ?? []).filter((d) => d.active && d.status === "completed");
+    return (
+      <div className="main-col">
+        {header}
+        <div className="welcome">
+          <h1>
+            <Sparkle size={34} fill="currentColor" strokeWidth={1} />
+            {greeting()}
+          </h1>
+          {composer}
+          {ready.length > 0 && (
+            <div className="suggestions">
+              {ready.slice(0, 3).map((d) => (
+                <button key={d.file_id} className="chip" onClick={() => send(`What is ${d.original_name} about?`)}>
+                  What is <b style={{ fontWeight: 500 }}>{d.original_name}</b> about?
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="composer-note" style={{ marginTop: 18 }}>
+            {p.docs ? `${ready.length} active document${ready.length === 1 ? "" : "s"} ready to search` : " "}
+          </div>
+        </div>
+        {configModal}
+      </div>
+    );
+  }
+
+  return (
+    <div className="main-col">
+      {header}
+      <div className="main-scroll" ref={scroller}>
+        <div className="thread">
+          {chat.messages.map((m, i) =>
+            m.role === "user" ? (
+              <div className="turn-user" key={i}>
+                <div className="bubble">{m.content}</div>
+              </div>
+            ) : (
+              <AssistantTurn key={i} m={m} openPanel={p.openPanel} />
+            ),
+          )}
+          {busy && (
+            <div className="thinking">
+              <Sparkle className="spark" size={20} fill="currentColor" strokeWidth={1} />
+              <span className="shimmer">Searching the documents…</span>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="composer-wrap">
+        {composer}
+        <div className="composer-note">Answers come only from your documents. Check the cited chunks.</div>
+      </div>
+      {configModal}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------ one answer
+function AssistantTurn({ m, openPanel }: { m: Message; openPanel: (c: PanelContent) => void }) {
+  const [copied, setCopied] = useState(false);
+  if (m.error) {
+    return (
+      <div className="turn-assistant">
+        <div className="error-box">
+          <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 1 }} />
+          <span>{m.content}</span>
+        </div>
+      </div>
+    );
+  }
+
+  const searches = m.searches ?? [];
+  const find = (c: Citation): { r: AgentResult; s: AgentSearch } | undefined => {
+    for (const s of searches) {
+      const r = s.results.find((r) => r.document === c.document && r.chunk === c.chunk);
+      if (r) return { r, s };
+    }
+  };
+  const open = (r: AgentResult, s: AgentSearch) =>
+    openPanel({ kind: "chunk", document: r.document, chunk: r.chunk, score: r.score, text: r.text, query: s.query });
+
+  return (
+    <div className="turn-assistant">
+      {searches.length > 0 && <Steps searches={searches} open={open} />}
+      <Markdown
+        className="md answer"
+        text={m.content}
+        citations={{
+          render: (c, key) => {
+            const hit = find(c);
+            return (
+              <button
+                key={key}
+                className={`cite ${hit ? "" : "missing"}`}
+                title={hit ? `${c.document} · chunk ${c.chunk}` : `${c.document} · chunk ${c.chunk} (not in this turn's results)`}
+                onClick={() => hit && open(hit.r, hit.s)}
+              >
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{c.document}</span>
+                <span className="n">{c.chunk}</span>
+              </button>
+            );
+          },
+        }}
+      />
+      <div className="answer-actions">
+        <button
+          className="icon-btn sm"
+          title="Copy"
+          aria-label="Copy answer"
+          onClick={() => {
+            navigator.clipboard?.writeText(m.content);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+          }}
+        >
+          {copied ? <Check size={15} /> : <Copy size={15} />}
+        </button>
+        {m.retrieval && <span style={{ fontSize: 12, alignSelf: "center", marginLeft: 6 }}>{retrievalLabel(m.retrieval)}</span>}
+      </div>
+    </div>
+  );
+}
+
+/** The agent's searches, collapsed by default (like a tool-use block). */
+function Steps({ searches, open }: { searches: AgentSearch[]; open: (r: AgentResult, s: AgentSearch) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const total = searches.reduce((n, s) => n + s.results.length, 0);
+  return (
+    <div className="steps">
+      <button className="steps-head" aria-expanded={expanded} onClick={() => setExpanded((e) => !e)}>
+        <Search size={15} />
+        Searched {searches.length} time{searches.length === 1 ? "" : "s"} · {total} chunk{total === 1 ? "" : "s"}
+        <ChevronDown size={16} className="chev" />
+      </button>
+      {expanded && (
+        <div className="steps-body">
+          {searches.map((s, i) => (
+            <div className="step" key={i}>
+              <div className="step-query">
+                <Search size={13} /> {s.query}
+              </div>
+              <div className="step-results">
+                {s.results.length === 0 && <span className="result-row">No results</span>}
+                {s.results.map((r, j) => (
+                  <button className="result-row" key={j} onClick={() => open(r, s)}>
+                    <span className="doc">{r.document}</span>
+                    <span className="meta">
+                      chunk {r.chunk} · {r.score.toFixed(3)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------ input box
+function Composer({ busy, retrieval, onRetrieval, onSend, onUpload, autoFocus }: {
+  busy: boolean;
+  retrieval: Retrieval;
+  onRetrieval: (r: Retrieval) => void;
+  onSend: (text: string) => void;
+  onUpload: (files: File[]) => void;
+  autoFocus?: boolean;
+}) {
+  const [text, setText] = useState("");
+  const ta = useRef<HTMLTextAreaElement>(null);
+  const file = useRef<HTMLInputElement>(null);
+
+  useLayoutEffect(() => {
+    const el = ta.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [text]);
+
+  const submit = () => {
+    const t = text.trim();
+    if (!t || busy) return;
+    onSend(t);
+    setText("");
+  };
+
+  return (
+    <div className="composer">
+      <textarea
+        ref={ta}
+        rows={1}
+        value={text}
+        autoFocus={autoFocus}
+        placeholder="Ask anything about your documents"
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+        aria-label="Message"
+      />
+      <div className="composer-row">
+        <button className="icon-btn" onClick={() => file.current?.click()} title="Add documents to the collection" aria-label="Add documents">
+          <Paperclip size={17} />
+        </button>
+        <input
+          ref={file}
+          type="file"
+          multiple
+          accept=".pdf,.png,.jpg,.txt"
+          hidden
+          onChange={(e) => {
+            onUpload([...(e.target.files ?? [])]);
+            e.target.value = "";
+          }}
+        />
+        <div className="spacer" />
+        <RetrievalPicker value={retrieval} onChange={onRetrieval} />
+        <button className="send" onClick={submit} disabled={!text.trim() || busy} aria-label="Send">
+          <ArrowUp size={18} strokeWidth={2.4} />
+        </button>
+      </div>
+    </div>
+  );
+}

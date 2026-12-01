@@ -1,12 +1,12 @@
 # Document Intelligence — RAG over your documents
 
 Upload documents, and an asynchronous pipeline parses, chunks and embeds them
-into PostgreSQL + pgvector. A Streamlit interface lets you manage the
+into PostgreSQL + pgvector. A web interface lets you manage the
 collection, search it by meaning with three embedding models, and chat with an
 agent that searches the documents and cites its sources.
 
 ```
- Streamlit (:8501) ──▶ FastAPI (:8000) ──▶ Redis ──▶ Celery worker ──▶ Postgres + pgvector
+ React UI  (:8501) ──▶ FastAPI (:8000) ──▶ Redis ──▶ Celery worker ──▶ Postgres + pgvector
                         │   │  ▲                    (parse → chunk)
                         │   ▼  │ GET /search               │
                         │  agent (/chat) ──▶ OpenRouter    │
@@ -24,7 +24,7 @@ agent that searches the documents and cites its sources.
 | `hybrid-ocr` | OCR server used by the worker for scans and images              |
 | `postgres`   | pgvector store (chunks + embeddings) and document registry      |
 | `redis`      | Task queue                                                      |
-| `interfaz`   | Streamlit UI                                                    |
+| `interfaz`   | React UI (nginx); proxies `/api` to the api                     |
 | `flower`     | Celery monitoring                                               |
 
 ## How to run
@@ -50,15 +50,31 @@ agent that searches the documents and cites its sources.
    - API docs: http://localhost:8000/docs
    - Flower: http://localhost:5555
 
-In the interface:
+In the interface (React, in `frontend/`; dark by default, light in the sidebar):
 
-- **Subir:** upload PDF, PNG, JPG or TXT files.
-- **Estado:** every document with its status; activate, deactivate or delete.
-- **Resultados:** the extracted Markdown of each document.
-- **Buscar:** semantic search; choose chunking (126 or 508 tokens) and model. The
-  126-token set is called `128` in the code and API (SimCSE's 128-token window
-  minus `[CLS]`/`[SEP]`); only the label says 126.
-- **Chatbot:** ask questions; the agent searches and cites `[document, chunk N]`.
+- **Chat:** ask questions; the agent searches and cites `[document, chunk N]`.
+  Citations are clickable and open the chunk's text on the right; "Searched N
+  times" lists every search the agent made. The picker in the input box chooses
+  the chunk set and embedding model in one step (only valid pairs are offered).
+  Chats are saved in this browser (sidebar, "Recents"); the API stays stateless.
+- **Search:** semantic search with the same picker and the number of results.
+- **Documents:** upload (PDF, PNG, JPG, TXT), see each status (refreshes on its
+  own while something is processing), activate/deactivate, delete, and open a
+  document's extracted Markdown, raw Markdown or JSON.
+
+The 126-token set is called `128` in the code and API (SimCSE's 128-token
+window minus `[CLS]`/`[SEP]`); only the label says 126.
+
+nginx serves the build, proxies `/api` to the api service (so no CORS) and
+serves the output volume at `/output`. To work on the UI with hot reload
+(stack up):
+
+```bash
+cd frontend && npm install && npm run dev   # http://localhost:5173
+```
+
+The previous Streamlit UI is still in `interfaz_de_document_intelligence/`, but
+compose no longer runs it.
 
 The chatbot also runs in a terminal (with the stack up):
 
