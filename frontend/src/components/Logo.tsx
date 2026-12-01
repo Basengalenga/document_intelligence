@@ -5,8 +5,9 @@ const D =
 
 interface Props {
   size?: number;
-  /** "think": slow turn with a breathing glow (while the agent works). */
-  motion?: "none" | "think";
+  /** "reveal": the solid logo sweeps in clockwise while turning into place (welcome screen).
+   *  "think": slow turn with a breathing glow (while the agent works). */
+  motion?: "none" | "reveal" | "think";
   className?: string;
   title?: string;
 }
