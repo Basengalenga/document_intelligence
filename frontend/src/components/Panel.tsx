@@ -15,6 +15,8 @@ export type PanelContent =
       query?: string;
       headings?: string[] | null;
       fileId?: string;
+      /** Same name and chunk number in other documents (names aren't unique). */
+      others?: { fileId?: string; score?: number; text: string }[];
     }
   | { kind: "document"; fileId: string };
 
@@ -43,7 +45,7 @@ export function Panel(props: Props) {
 }
 
 function ChunkView({ c, docs, onClose, onOpen }: Props & { c: Extract<PanelContent, { kind: "chunk" }> }) {
-  // The agent's results carry the document name only; find its file_id to offer "open document".
+  // Older saved chats have no file_id: fall back to the document name.
   const doc = c.fileId
     ? docs?.find((d) => d.file_id === c.fileId)
     : docs?.find((d) => (d.original_name ?? d.file_id) === c.document);
@@ -79,6 +81,25 @@ function ChunkView({ c, docs, onClose, onOpen }: Props & { c: Extract<PanelConte
           </div>
         )}
         <Markdown text={c.text} className="md doc" />
+        {c.others?.map((o, i) => {
+          const other = docs?.find((d) => d.file_id === o.fileId);
+          return (
+            <div key={i} className="other-chunk">
+              <div className="other-head">
+                <span>
+                  Another document is also named <b>{c.document}</b> · chunk {c.chunk}
+                  {o.score !== undefined && ` · score ${o.score.toFixed(3)}`}
+                </span>
+                {other && (
+                  <button className="btn sm ghost" onClick={() => onOpen({ kind: "document", fileId: other.file_id })}>
+                    <FileText size={15} /> Open
+                  </button>
+                )}
+              </div>
+              <Markdown text={o.text} className="md doc" />
+            </div>
+          );
+        })}
       </div>
     </>
   );

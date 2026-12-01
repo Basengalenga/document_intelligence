@@ -288,34 +288,45 @@ function AssistantTurn({ m, openPanel, animate = false, onGrow = () => {}, onDon
   }
 
   const searches = m.searches ?? [];
-  const find = (c: Citation): { r: AgentResult; s: AgentSearch } | undefined => {
-    for (const s of searches) {
-      const r = s.results.find((r) => r.document === c.document && r.chunk === c.chunk);
-      if (r) return { r, s };
+  type Hit = { r: AgentResult; s: AgentSearch };
+  /** Results of this turn that a citation points to: exact name first, then a
+   *  lenient match. Two documents can share a name, so there may be more than
+   *  one (one per file_id). */
+  const find = (c: Citation): Hit[] => {
+    for (const same of [(a: string, b: string) => a === b, (a: string, b: string) => norm(a) === norm(b)]) {
+      const hits: Hit[] = [];
+      for (const s of searches)
+        for (const r of s.results)
+          if (same(r.document, c.document) && r.chunk === c.chunk && !hits.some((h) => h.r.file_id === r.file_id))
+            hits.push({ r, s });
+      if (hits.length) return hits;
     }
-    for (const s of searches) {
-      const r = s.results.find((r) => norm(r.document) === norm(c.document) && r.chunk === c.chunk);
-      if (r) return { r, s };
-    }
+    return [];
   };
-  const open = (r: AgentResult, s: AgentSearch) =>
-    openPanel({ kind: "chunk", document: r.document, chunk: r.chunk, score: r.score, text: r.text, query: s.query });
+  const open = (hits: Hit[]) => {
+    const [{ r, s }, ...rest] = hits;
+    openPanel({
+      kind: "chunk", document: r.document, chunk: r.chunk, score: r.score, text: r.text, query: s.query, fileId: r.file_id,
+      others: rest.map(({ r }) => ({ fileId: r.file_id, score: r.score, text: r.text })),
+    });
+  };
 
   return (
     <div className="turn-assistant">
-      {searches.length > 0 && <Steps searches={searches} open={open} />}
+      {searches.length > 0 && <Steps searches={searches} open={(r, s) => open([{ r, s }])} />}
       <Markdown
         className="md answer"
         text={typed.text}
         citations={{
           render: (c, key) => {
-            const hit = find(c);
+            const hits = find(c);
+            const hit = hits.length > 0;
             return (
               <button
                 key={key}
                 className={`cite ${hit ? "" : "missing"} ${c.compact ? "compact" : ""}`}
                 title={hit ? `${c.document} · chunk ${c.chunk}` : `${c.document} · chunk ${c.chunk} (not in this turn's results)`}
-                onClick={() => hit && open(hit.r, hit.s)}
+                onClick={() => hit && open(hits)}
               >
                 {!c.compact && <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{c.document}</span>}
                 <span className="n">{c.chunk}</span>

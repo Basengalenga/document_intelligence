@@ -25,6 +25,7 @@ export interface SearchResult {
 /** One result as the agent saw it (GET /search, trimmed by app/agent.py). */
 export interface AgentResult {
   document: string;
+  file_id?: string; // missing in chats saved before the API sent it
   chunk: number;
   score: number;
   text: string;

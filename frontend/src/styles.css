@@ -427,6 +427,9 @@ a { color: inherit; }
 .kv dt { color: var(--text-3); }
 .kv dd { margin: 0; color: var(--text-2); overflow-wrap: anywhere; }
 .kv code { font-size: 12px; }
+.other-chunk { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--border-strong); }
+.other-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-3); margin-bottom: 10px; }
+.other-head b { font-weight: 500; color: var(--text-2); }
 .quote-q { font-size: 13px; color: var(--text-3); margin-bottom: 14px; display: flex; gap: 6px; align-items: center; }
 
 /* Modal */
