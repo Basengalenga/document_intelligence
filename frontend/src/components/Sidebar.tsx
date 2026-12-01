@@ -1,4 +1,4 @@
-import { FileStack, Moon, MoreHorizontal, PanelLeft, Pencil, Plus, Search, Sun, Trash2 } from "lucide-react";
+import { FileStack, Moon, MoreHorizontal, PanelLeft, Pencil, Plus, RefreshCw, Search, Sun, Trash2 } from "lucide-react";
 import { useState } from "react";
 import type { Conversation } from "../chats";
 import { go, type Route } from "../hooks";
@@ -15,6 +15,8 @@ interface Props {
   theme: "dark" | "light";
   onTheme: () => void;
   apiState: "ok" | "down" | "unknown";
+  apiCheckedAt: Date | null;
+  onCheckApi: () => void;
   onNavigate: () => void; // closes the drawer on mobile
 }
 
@@ -78,16 +80,67 @@ export function Sidebar(p: Props) {
           {p.theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           {!p.collapsed && (p.theme === "dark" ? "Light mode" : "Dark mode")}
         </button>
-        <div className="nav-item" style={{ cursor: "default" }} title={`API ${p.apiState === "ok" ? "online" : p.apiState === "down" ? "unreachable" : "…"}`}>
-          <span className={`api-dot ${p.apiState}`} />
-          {!p.collapsed && (
-            <span style={{ fontSize: 13, color: "var(--text-3)" }}>
-              {p.apiState === "ok" ? "API online" : p.apiState === "down" ? "API unreachable" : "Connecting…"}
-            </span>
-          )}
-        </div>
+        <ApiStatus state={p.apiState} checkedAt={p.apiCheckedAt} onCheck={p.onCheckApi} collapsed={p.collapsed} />
       </div>
     </nav>
+  );
+}
+
+const API_LABEL = { ok: "API online", down: "API unreachable", unknown: "Connecting…" };
+
+/** The API indicator; clicking it explains what it means. */
+function ApiStatus({ state, checkedAt, onCheck, collapsed }: {
+  state: "ok" | "down" | "unknown";
+  checkedAt: Date | null;
+  onCheck: () => void;
+  collapsed: boolean;
+}) {
+  const [checking, setChecking] = useState(false);
+  return (
+    <Menu
+      placement="up"
+      align="left"
+      className="api-pop"
+      trigger={(open, toggle) => (
+        <button className="nav-item" onClick={toggle} aria-expanded={open} title={API_LABEL[state]}>
+          <span className={`api-dot ${state}`} />
+          {!collapsed && <span style={{ fontSize: 13, color: "var(--text-3)" }}>{API_LABEL[state]}</span>}
+        </button>
+      )}
+    >
+      {() => (
+        <div className="api-info">
+          <div className="api-info-title">
+            <span className={`api-dot ${state}`} /> {API_LABEL[state]}
+          </div>
+          <p>
+            The API is the backend this page talks to (FastAPI, port 8000). It stores and processes your documents,
+            runs the semantic search and the chatbot. This page asks it every 15 seconds whether it's answering.
+          </p>
+          <div className={`api-case ${state === "ok" ? "on" : ""}`}>
+            <b>Online</b> — everything works: uploading, search and chat.
+          </div>
+          <div className={`api-case ${state === "down" ? "on" : ""}`}>
+            <b>Unreachable</b> — nothing can be uploaded, searched or asked. Start the stack with{" "}
+            <code>docker compose up -d</code>, or wait a moment if it's starting: the first start downloads the models.
+          </div>
+          <div className="api-foot">
+            <span>{checkedAt ? `Checked at ${checkedAt.toLocaleTimeString("en-GB")}` : "Checking…"}</span>
+            <button
+              className="btn sm ghost"
+              disabled={checking}
+              onClick={async () => {
+                setChecking(true);
+                await onCheck();
+                setChecking(false);
+              }}
+            >
+              <RefreshCw size={13} className={checking ? "spin" : ""} /> Check now
+            </button>
+          </div>
+        </div>
+      )}
+    </Menu>
   );
 }
 

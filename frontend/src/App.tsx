@@ -36,12 +36,21 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  const [apiCheckedAt, setApiCheckedAt] = useState<Date | null>(null);
+  const checkApi = useCallback(
+    () =>
+      api
+        .health()
+        .then(() => setApiState("ok"))
+        .catch(() => setApiState("down"))
+        .finally(() => setApiCheckedAt(new Date())),
+    [],
+  );
   useEffect(() => {
-    const check = () => api.health().then(() => setApiState("ok")).catch(() => setApiState("down"));
-    check();
-    const t = setInterval(check, 15000);
+    checkApi();
+    const t = setInterval(checkApi, 15000);
     return () => clearInterval(t);
-  }, []);
+  }, [checkApi]);
 
   // The panel belongs to the page it was opened from.
   const routeKey = route.page === "chat" ? `chat/${route.id ?? ""}` : route.page;
@@ -137,6 +146,8 @@ export default function App() {
         theme={theme}
         onTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
         apiState={apiState}
+        apiCheckedAt={apiCheckedAt}
+        onCheckApi={checkApi}
         onNavigate={() => setDrawer(false)}
       />
       {mobile && drawer && <div className="scrim" onClick={() => setDrawer(false)} />}

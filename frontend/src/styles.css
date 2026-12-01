@@ -189,6 +189,19 @@ a { color: inherit; }
 .switch.on::after { transform: translateX(14px); background: #fff; }
 .switch:disabled { opacity: 0.45; }
 
+/* API status popover */
+.sidebar-bottom .menu-anchor { display: flex; width: 100%; }
+.api-pop { width: 320px; padding: 14px 16px 10px; }
+.api-info { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.api-info p { margin: 6px 0 10px; }
+.api-info-title { display: flex; align-items: center; gap: 4px; font-weight: 600; color: var(--text); font-size: 14px; }
+.api-info-title .api-dot { margin-left: 0; }
+.api-case { padding: 6px 10px; border-radius: var(--radius-sm); margin-bottom: 4px; color: var(--text-3); }
+.api-case.on { background: var(--bg-hover); color: var(--text-2); }
+.api-case b { color: var(--text); font-weight: 600; }
+.api-info code { font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border-radius: 4px; background: var(--bg-code); border: 1px solid var(--border); white-space: nowrap; }
+.api-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 12px; }
+
 /* Popover menus */
 .menu-anchor { position: relative; display: inline-flex; }
 .menu {
