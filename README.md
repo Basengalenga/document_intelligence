@@ -50,17 +50,24 @@ agent that searches the documents and cites its sources.
    - API docs: http://localhost:8000/docs
    - Flower: http://localhost:5555
 
-In the interface (React, in `frontend/`; dark by default, light in the sidebar):
+In the interface (React, in `frontend/`; UPY purple palette, dark by default,
+light in the sidebar):
 
 - **Chat:** ask questions; the agent searches and cites `[document, chunk N]`.
   Citations are clickable and open the chunk's text on the right; "Searched N
   times" lists every search the agent made. The picker in the input box chooses
   the chunk set and embedding model in one step (only valid pairs are offered).
   Chats are saved in this browser (sidebar, "Recents"); the API stays stateless.
+  A citation opens the document by its `file_id` (`/chat` returns it with each
+  result; the model never sees it), so two documents with the same name are
+  told apart. If the OpenRouter key is missing, rejected or out of credits, the
+  chat says how to fix it above the input and doesn't send.
 - **Search:** semantic search with the same picker and the number of results.
 - **Documents:** upload (PDF, PNG, JPG, TXT), see each status (refreshes on its
   own while something is processing), activate/deactivate, delete, and open a
   document's extracted Markdown, raw Markdown or JSON.
+- **API indicator** (sidebar): online or unreachable; click it for what that
+  means, when it was last checked, and to check again.
 
 The 126-token set is called `128` in the code and API (SimCSE's 128-token
 window minus `[CLS]`/`[SEP]`); only the label says 126.
