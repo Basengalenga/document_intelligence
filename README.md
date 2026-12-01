@@ -89,6 +89,13 @@ The chatbot also runs in a terminal (with the stack up):
 docker compose exec api python -m app.agent 128 gte
 ```
 
+## Benchmark corpus and docs
+
+The benchmark was measured on two documents, kept in `benchmarks/corpus/`
+(`attention_is_all_you_need.pdf` and `content.pdf`, the chayote paper). Its
+results are in `benchmarks/resultados/`. Project notes and report material are
+in `docs/`.
+
 ## Endpoints
 
 | Method | Path                            | Description                                  |
