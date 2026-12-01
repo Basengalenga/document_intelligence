@@ -11,22 +11,24 @@ export interface Retrieval {
 
 export const CHUNK_LABEL: Record<Chunking, string> = { "128": "126 tokens", "508": "508 tokens" };
 
-export const MODELS: Record<Modelo, { name: string; desc: string; ours?: boolean }> = {
-  simcse: { name: "SimCSE", desc: "Trained by us · 768 dims", ours: true },
-  gte: { name: "gte-large", desc: "1024 dims" },
-  e5: { name: "multilingual-e5-base", desc: "768 dims · multilingual" },
+export const MODELS: Record<Modelo, { name: string; ours?: boolean }> = {
+  simcse: { name: "SimCSE", ours: true },
+  gte: { name: "gte-large" },
+  e5: { name: "multilingual-e5-base" },
 };
 
-// Recall@5 of each pair in our benchmark (benchmarks/resultados/tabla.csv,
-// 24 questions, correct configuration).
-export const RECALL: Record<string, number> = {
-  "128:simcse": 0.416,
-  "128:gte": 0.815,
-  "128:e5": 0.903,
-  "508:gte": 0.851,
-  "508:e5": 0.965,
+// One line per pair, true to our benchmark (benchmarks/resultados/tabla.csv):
+// e5 had the best Recall@5 with both chunk sets and always found at least one
+// relevant chunk (Hit@5 = 1); gte with 508 tokens did best on short questions;
+// SimCSE scored lowest.
+const DESCRIPTIONS: Record<string, string> = {
+  "128:simcse": "Home-made, contrastive · the underdog",
+  "128:gte": "The heavyweight · a steady all-rounder",
+  "128:e5": "Multilingual · never came back empty-handed",
+  "508:gte": "The heavyweight · sharp on short questions",
+  "508:e5": "Multilingual · our best overall",
 };
-export const recallOf = (chunking: Chunking, modelo: Modelo) => RECALL[`${chunking}:${modelo}`];
+export const describe = (chunking: Chunking, modelo: Modelo) => DESCRIPTIONS[`${chunking}:${modelo}`] ?? "";
 
 export const GROUPS: { chunking: Chunking; title: string; hint: string; modelos: Modelo[] }[] = [
   { chunking: "128", title: "126-token chunks", hint: "Short passages", modelos: ["simcse", "gte", "e5"] },

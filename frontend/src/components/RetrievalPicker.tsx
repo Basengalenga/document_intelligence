@@ -1,5 +1,5 @@
 import { Check, ChevronDown } from "lucide-react";
-import { CHUNK_LABEL, GROUPS, MODELS, recallOf, type Retrieval } from "../retrieval";
+import { CHUNK_LABEL, GROUPS, MODELS, describe, type Retrieval } from "../retrieval";
 import { Menu } from "./Menu";
 
 interface Props {
@@ -51,8 +51,7 @@ export function RetrievalPicker({ value, onChange, placement = "up", align = "ri
                       {MODELS[m].ours && <span className="tag-ours">ours</span>}
                     </span>
                     <span className="desc" style={{ display: "block" }}>
-                      {MODELS[m].desc}
-                      {recallOf(g.chunking, m) !== undefined && <> · Recall@5 {recallOf(g.chunking, m).toFixed(2)}</>}
+                      {describe(g.chunking, m)}
                     </span>
                   </span>
                   <span className="check">{on && <Check size={16} />}</span>
@@ -60,11 +59,7 @@ export function RetrievalPicker({ value, onChange, placement = "up", align = "ri
               );
             })}
           </div>
-        )).concat(
-          <div key="note" className="picker-note">
-            Recall@5 on our benchmark (24 questions)
-          </div>,
-        )
+        ))
       }
     </Menu>
   );
